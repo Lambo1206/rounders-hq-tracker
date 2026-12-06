@@ -1,0 +1,17 @@
+{
+  "name": "rounders-hq-tracker",
+  "version": "1.0.0",
+  "description": "Rounders Podcast HQ — Production, Revival, Sponsor Rate Card Calculator, and Live Google Sheets + Social Analytics Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "pull-analytics": "python3 scripts/pull_weekly_analytics.py"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
