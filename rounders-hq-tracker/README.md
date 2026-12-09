@@ -23,3 +23,4 @@ Production command center for **Rounders: A History of Baseball in America** —
    - `GOOGLE_APPS_SCRIPT_URL` = *(the Web App URL you copied in Step 1)*
    - *(Optional)* `META_ACCESS_TOKEN` for Instagram & Facebook auto-pull
 2. Trigger a deploy — **↓ Pull Sheet**, **↑ Push Sheet**, **↻ Pull Live Stats** (YouTube + TikTok + Substack RSS), and the **Monday 8:00 AM PT** weekly scheduled pull are all live!
+
