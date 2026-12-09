@@ -1,0 +1,52 @@
+{
+  "snapshots": [
+    {
+      "date": "2026-12-06",
+      "youtube": {
+        "status": "missing_api_key",
+        "message": "Set YOUTUBE_API_KEY to enable automated YouTube stats pull."
+      },
+      "youtubeDelta": {
+        "subscribers": null,
+        "totalViews": null
+      },
+      "substackRss": {
+        "status": "ok",
+        "recentPostsCount": 20,
+        "latestPosts": [
+          {
+            "title": "From Grand Slam to Silver Screen: Baseball Stars Who Made it in Movies",
+            "pubDate": "Tue, 23 Dec 2025 00:51:20 GMT",
+            "link": "https://rounders.substack.com/p/lights-camera-fastball-nine-mlb-players"
+          },
+          {
+            "title": "Did the 1951 New York Giants Steal a Pennant?",
+            "pubDate": "Sun, 07 Dec 2025 20:09:13 GMT",
+            "link": "https://rounders.substack.com/p/did-the-1951-new-york-giants-steal"
+          },
+          {
+            "title": "Celebrating Baseball\u2019s Labor Hero: Curt Flood",
+            "pubDate": "Mon, 01 Sep 2025 17:11:27 GMT",
+            "link": "https://rounders.substack.com/p/celebrating-baseballs-labor-hero"
+          },
+          {
+            "title": "The Top 5 Biggest Trade Deadline Deals in MLB History",
+            "pubDate": "Sun, 03 Aug 2025 18:29:45 GMT",
+            "link": "https://rounders.substack.com/p/the-top-5-biggest-trade-deadline"
+          },
+          {
+            "title": "From Last Place to World Series Champs: The 1914 Braves (w/ Martin H. Bush)",
+            "pubDate": "Mon, 28 Jul 2025 00:01:00 GMT",
+            "link": "https://rounders.substack.com/p/from-last-place-to-world-series-champs"
+          }
+        ]
+      },
+      "manual": {
+        "tiktokFollowers": null,
+        "instagramFollowers": null,
+        "facebookFollowers": null,
+        "substackSubscribers": null
+      }
+    }
+  ]
+}

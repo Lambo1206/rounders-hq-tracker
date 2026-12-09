@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rounders HQ — Podcast Production &amp; Revival Tracker</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    body {
+      background-color: #F2F1EC;
+      color: #1A1D24;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .font-display {
+      font-family: "Anton", "Impact", "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+      letter-spacing: 0.03em;
+      line-height: 0.96;
+    }
+    .font-serif-editorial {
+      font-family: "Merriweather", "Georgia", "Cambria", "Times New Roman", serif;
+    }
+    .navy-grain {
+      background-color: #2B3568;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+    }
+    .card-vintage {
+      background: #FFFFFF;
+      border: 1px solid #D6D3C9;
+      border-radius: 6px;
+    }
+    .card-chalk {
+      background: #FAF9F5;
+      border: 1px solid #D6D3C9;
+      border-radius: 6px;
+    }
+    .tab-btn {
+      border-bottom: 3px solid transparent;
+      color: #CBD1E6;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: #F2F1EC;
+    }
+    .tab-btn.active {
+      color: #F4C542;
+      border-bottom-color: #F4C542;
+    }
+    .seam-divider {
+      height: 3px;
+      background: repeating-linear-gradient(
+        90deg,
+        #C83E37 0px,
+        #C83E37 10px,
+        transparent 10px,
+        transparent 16px
+      );
+      opacity: 0.7;
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #C5C2B8;
+      border-radius: 3px;
+    }
+    select, input, textarea {
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- TOP MASTHEAD -->
+  <header class="navy-grain text-[#F2F1EC] border-b-4 border-[#F4C542] sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-0">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 rounded bg-[#F2F1EC]/10 border border-[#F2F1EC]/20 flex items-center justify-center shrink-0 p-1">
+            <img
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEgAAABICAMAAABiM0N1AAAAwFBMVEX+/v7r5+fX19fLycncdXXx2dnZbGzll5fop6fhiIjwxsbst7e7u7uQOjqxhoareHiylpbJt7eOSEiQWFispaWXZ2eraWnVWlrGp6fXgYGkVVXGmJiMGxuNJCRzGBh1JCSQdnaZhYWqS0uLAwOXlpZ8ODh0RkZxVFTf4OB8amqgPDzSSkrjfX0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACeys3xAAAAQHRSTlP///////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAFPfcwQAABC1JREFUeNrNWFmboyAQpEE0HuB95Jp77/3/v29pNAJqzOi8LA+ZL4yW1dXVTRtC/vcVHawV8f1AbWCt0PO9wz4c7k0Zhm2wB+gwvwtCH7YDhfHCZtxuR1p+eOxtxQF/ed+Ltyb/zqO5/3WtB0obHeVFd/4RHHZrDRM77dU6bD0PVoy6vuLQ5ha3fC+QUUJzs3II24BMbnpuRrKNjPwJtzDaB2Rd3XML4kdOfaz1pIS1UwGAUvUBny/9gZsJLTgAZYiCcJQx+kmth1IxTjrm7qWU5p/SeuB22wA2j6Zo8k+Ufp/3m/iUzoomJfIqKvqw9H17o6djw2RcvpRSMposAh2jCTefWzg2kDz9KhqGXNmi1uBy67vZgEMNEJNUiHSImq2Wfs/tiIonC6YRhchG1LlO0dHVWhPK5RCTwcvPVZGZvpA8Kn2im0hZi+kj+bUsrD1g99sstkNoMTAqn94ml6Xnl8Jp4DOPWaUf8EDjAO3e68q+EEh0eXYIzShZrStovdFB7HJycFj3Ku07FQy7W/qGNekKkVuBJD9BlEXtANnOuHPggArhLC7SbCSEMdHZOVSNhdBHRyDFSDLhIJ+vVUoNEBBVJuyO1lavAH66lul4l2pFpC4yKxTd6tjqhDW4tsvej+YukosqrW2KFCq3ySyd+tgQ3y6F/XySP5+4IxFUxFF7acJSFwBJnzLrLpJnmbRbCqMfLpC3UJyK8vl32phMqwzJ7yWYntK3bzs0q/RhHIrxguapasabVIbgtUKGdGBIE9VIkuU223p/YARihXhPR+sljOQ/RD7gqB3FMaEOkFP6N0sp1nlzZWOiK8q0SFw9AqNjKlimnM2W22w4HvnKILJ8eWtuhlEElPjfS/UFpaH6pKvcLmnGBcVt/JIAlJeUE+uUJZC9npAK1R8Ujb2stWpLvsntKUubHG5AahF++lZQtDN+QxUdidxT3zdFmj6XEtDAtC909ZelH+psRBylDyTUicxojaVi6NXfhJDaQHg5aJFIVhRdp5RRJJnKGbs/YRmg5qnuGBYvSq0+9CjCZC3OCKMpuSXrTFiWYH/rkvcVrqNCaj9VpPWzfFPyYAndLX3FzVaes740cGkD4P2cd7WQksxO4InWNpB+Yj9dISeMhKkdlmUvIlVRA12ZsBwgtJvWRk9ZvQWQBW/SVLx+0LUJC9zxhhpOoLOGIqPJyvJHtTph2UC9m+DWDfXch5x6v+b3p1mkwL3pE/SkMPh7PH0WxjjTZrU8cyC0ok4PjM0RGFubZnVbsscSqzlrW8NwvCyPtb47YUXh8hmFWEmi0s8oPHq50hNJHK4ddmsvsqHLzQDBNqDphBUHO4HcCWuWxP0vVxbQ7per6CtAsyQdDvuAgunLVbATyJz6AzeDvA2o5bc1/HoVBreNaFPWvHENpRL748bO38W+tP4BmUQj5FSE22sAAAAASUVORK5CYII="
+              alt="Rounders Logo"
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-display text-2xl sm:text-3xl tracking-wider uppercase text-[#F2F1EC]">ROUNDERS HQ</h1>
+              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded bg-[#F4C542] text-[#1A1D24]">
+                2026–27 Revival
+              </span>
+            </div>
+            <p class="font-serif-editorial text-xs text-[#CBD1E6] italic truncate">
+              A History of Baseball in America — Editorial, Revival, Sponsors &amp; Growth Command
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="openQuickAdd()" class="px-3 py-1.5 text-xs font-bold uppercase tracking-wide rounded bg-[#F4C542] text-[#1A1D24] hover:bg-[#eab62a] transition">
+            + Quick Add
+          </button>
+          <button onclick="syncPullFromSheet()" title="Pull latest Editorial Calendar, Revival &amp; Clips from Google Sheets" class="px-2.5 py-1.5 text-xs font-semibold rounded border border-[#F4C542]/70 text-[#F4C542] hover:bg-[#F4C542]/15 transition">
+            ↓ Pull Sheet
+          </button>
+          <button onclick="syncPushToSheet()" title="Push local changes back to Google Sheets" class="px-2.5 py-1.5 text-xs font-semibold rounded border border-[#F2F1EC]/35 text-[#F2F1EC] hover:bg-[#F2F1EC]/10 transition">
+            ↑ Push Sheet
+          </button>
+          <button onclick="exportData()" class="px-2.5 py-1.5 text-xs font-medium rounded border border-[#F2F1EC]/30 text-[#F2F1EC] hover:bg-[#F2F1EC]/10 transition">
+            Export
+          </button>
+          <label class="px-2.5 py-1.5 text-xs font-medium rounded border border-[#F2F1EC]/30 text-[#F2F1EC] hover:bg-[#F2F1EC]/10 transition cursor-pointer">
+            Import
+            <input type="file" accept="application/json" onchange="importData(event)" class="hidden" />
+          </label>
+          <button onclick="resetToSeed()" title="Reset to initial Google Drive seed data" class="px-2.5 py-1.5 text-xs font-medium rounded border border-[#C83E37]/70 text-[#F8C8C6] hover:bg-[#C83E37]/30 transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="flex items-center gap-1 sm:gap-4 overflow-x-auto scrollbar-thin whitespace-nowrap -mb-[1px]" id="nav-tabs">
+        <button data-tab="hq" onclick="switchTab('hq')" class="tab-btn active px-3 py-2.5 text-xs font-bold uppercase tracking-wider">Dugout HQ</button>
+        <button data-tab="editorial" onclick="switchTab('editorial')" class="tab-btn px-3 py-2.5 text-xs font-bold uppercase tracking-wider">Editorial Calendar</button>
+        <button data-tab="revival" onclick="switchTab('revival')" class="tab-btn px-3 py-2.5 text-xs font-bold uppercase tracking-wider">Revival &amp; Clips</button>
+        <button data-tab="sponsors" onclick="switchTab('sponsors')" class="tab-btn px-3 py-2.5 text-xs font-bold uppercase tracking-wider">Sponsors &amp; Ads</button>
+        <button data-tab="ratecard" onclick="switchTab('ratecard')" class="tab-btn px-3 py-2.5 text-xs font-bold uppercase tracking-wider">Rate Card Calc</button>
+        <button data-tab="guests" onclick="switchTab('guests')" class="tab-btn px-3 py-2.5 text-xs font-bold uppercase tracking-wider">Guest Pipeline</button>
+        <button data-tab="social" onclick="switchTab('social')" class="tab-btn px-3 py-2.5 text-xs font-bold uppercase tracking-wider">Social &amp; Analytics</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6" id="app-root"></main>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-[#1A1D24]/60 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+    <div id="modal-box" class="bg-[#FFFFFF] border-2 border-[#2B3568] rounded-md max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-xl"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded bg-[#1A1D24] text-[#F2F1EC] text-xs font-semibold border-l-4 border-[#F4C542] shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = 'rounders_hq_tracker_v2';
+
+    const EPISODE_STAGES = ['Pitched', 'Researching', 'Scripting', 'Recording', 'Editing', 'Scheduled', 'Published'];
+    const SERIES_LIST = ['Foul Play Files', 'Team Autopsies', 'Narrative Deep-Dive', 'Top Nines', 'Innovations', 'Gone too Soon', 'Fact vs. Fiction', 'Interview', 'This Week in History'];
+    const REVIVAL_STAGES = ['Candidate #1 (Ready for OpusClip)', 'Queued', 'In OpusClip', 'Clips Drafted', 'Revived', 'Seasonal (July)'];
+    const CLIP_STAGES = ['Pending Submission', 'Needs Trim (>60s)', 'Draft Ready', 'Approved', 'Scheduled', 'Published'];
+    const SPONSOR_STAGES = ['Prospect', 'Contacted', 'Applied / Follow-Up', 'Negotiating', 'Active Sponsor', 'Declined'];
+    const GUEST_STAGES = ['Lead', 'Outreach Sent', 'Scheduled', 'Recorded', 'Published'];
+
+    const VERIFIED_ACCOUNTS = [
+      { platform: 'YouTube', handle: '@RoundersPodcast', id: '67326ed90b8031ea4be04e03', url: 'https://www.youtube.com/channel/UC63naI2I0FnjJ_RAxnbT1Jw' },
+      { platform: 'TikTok', handle: '@rounderspodcast', id: '67326f5fb6affd45516fba1b', url: 'https://www.tiktok.com/@rounderspodcast' },
+      { platform: 'Instagram', handle: '@rounderspodcast', id: '6837a337dfe13ff9d66c04b3', url: 'https://www.instagram.com/rounderspodcast' },
+      { platform: 'Facebook', handle: 'Rounders: A History of Baseball in America', id: '67e49dfba9284d3c519ab920', url: 'https://www.facebook.com' }
+    ];
+
+    const SEED_DATA = {
+      episodes: [
+        { id: 'ep-r01', epNum: 'Relaunch 01', targetDate: '2026-12-08', series: 'Foul Play Files', title: 'The 1919 Black Sox: Was Shoeless Joe Framed?', hook: 'Re-examining grand jury transcripts, confessional contradictions, and how the scandal reshaped MLB governance.', status: 'Pitched', slug: 'ep-01-black-sox-shoeless-joe', youtubeUrl: '', substackUrl: '', notes: 'High-hook relaunch opener' },
+        { id: 'ep-r02', epNum: 'Relaunch 02', targetDate: '2026-12-22', series: 'Team Autopsies', title: 'The 1899 Cleveland Spiders: The Worst Team in Baseball History', hook: 'How syndicate ownership gutted a franchise into a 20-134 season and forced MLB to ban dual ownership.', status: 'Pitched', slug: 'ep-02-1899-cleveland-spiders', youtubeUrl: '', substackUrl: '', notes: 'Classic Team Autopsy' },
+        { id: 'ep-r03', epNum: 'Relaunch 03', targetDate: '2027-01-05', series: 'Narrative Deep-Dive', title: 'The Hot Stove Revolution: How Free Agency Was Won in 1975', hook: 'Andy Messersmith, Dave McNally, Peter Seitz, and the arbitration ruling that shattered the reserve clause.', status: 'Pitched', slug: 'ep-03-1975-free-agency-revolution', youtubeUrl: '', substackUrl: '', notes: 'Timely for winter Hot Stove' },
+        { id: 'ep-r04', epNum: 'Relaunch 04', targetDate: '2027-01-19', series: 'Foul Play Files', title: "The Pine Tar Incident & Baseball's Weirdest Rulebook Wars", hook: "Beyond George Brett's 1983 eruption: how rule technicalities, corked bats, and spitballs shaped strategy.", status: 'Pitched', slug: 'ep-04-pine-tar-rulebook-wars', youtubeUrl: '', substackUrl: '', notes: 'Clip-friendly storytelling' },
+        { id: 'ep-r05', epNum: 'Relaunch 05', targetDate: '2027-02-02', series: 'Narrative Deep-Dive', title: 'The Barnstormers: How Negro Leagues All-Stars Outdrew MLB', hook: 'Satchel Paige, Josh Gibson, and traveling barnstorming tours that paved the road to integration.', status: 'Pitched', slug: 'ep-05-negro-leagues-barnstormers', youtubeUrl: '', substackUrl: '', notes: 'Black History Month tie-in' },
+        { id: 'ep-r06', epNum: 'Relaunch 06', targetDate: '2027-02-16', series: 'Team Autopsies', title: 'The 1994 Montreal Expos: The Greatest Team That Never Got October', hook: "Inside the strike-shortened juggernaut that broke a city's heart and set up relocation to Washington.", status: 'Pitched', slug: 'ep-06-1994-montreal-expos', youtubeUrl: '', substackUrl: '', notes: 'Spring Training nostalgia' },
+        { id: 'ep-r07', epNum: 'Relaunch 07', targetDate: '2027-03-02', series: 'Narrative Deep-Dive', title: "Spring Training's Wild Origin Story: Hot Springs, Arkansas", hook: "Before Florida and Arizona, baseball's biggest stars trained in a gangster-run bathhouse town.", status: 'Pitched', slug: 'ep-07-hot-springs-spring-training', youtubeUrl: '', substackUrl: '', notes: 'Peak Spring Training tie-in' },
+        { id: 'ep-r08', epNum: 'Relaunch 08', targetDate: '2027-03-16', series: 'Foul Play Files', title: "Ten Cent Beer Night: Inside Cleveland's 1974 Ballpark Riot", hook: 'How a desperate promotion spiraled into chaos and changed MLB stadium alcohol and security forever.', status: 'Pitched', slug: 'ep-08-ten-cent-beer-night-1974', youtubeUrl: '', substackUrl: '', notes: 'Opening Day lead-in' },
+        { id: 'ep-113', epNum: 'Ep 113', targetDate: '2025-12-22', series: 'Fact vs. Fiction', title: 'The 1919 Chicago White Sox (w/ Ben Orlando)', hook: 'Fact vs. fiction conversation with Ben Orlando unpacking myths of the 1919 White Sox.', status: 'Editing', slug: 'ep-113-1919-white-sox-ben-orlando', youtubeUrl: 'https://open.spotify.com/episode/663KPIjE2Kfqp18Mir03dB', substackUrl: '', notes: 'In Production (from Rounders Scheduling.xlsx)' },
+        { id: 'ep-114', epNum: 'Ep 114', targetDate: '2025-12-29', series: 'Gone too Soon', title: 'Tony Conigliaro', hook: 'The meteoric rise and tragic beaning of Red Sox phenom Tony Conigliaro.', status: 'Researching', slug: 'ep-114-tony-conigliaro', youtubeUrl: '', substackUrl: '', notes: 'Carried over from Scheduling sheet' },
+        { id: 'ep-115', epNum: 'Ep 115', targetDate: '2026-01-05', series: 'Team Autopsies', title: 'The Boston Beaneaters', hook: 'The powerhouse 19th-century franchise that became the Braves.', status: 'Researching', slug: 'ep-115-boston-beaneaters', youtubeUrl: '', substackUrl: '', notes: 'Draft doc exists: 108_ Team Autopsies_ The Boston Braves' },
+        { id: 'ep-116', epNum: 'Ep 116', targetDate: '2026-01-12', series: 'Interview', title: "Missouri's Civil War: Inside the Last All-Midwest World Series (w/ Marshall Garvey)", hook: 'Deep dive into the 1985 I-70 World Series with author Marshall Garvey.', status: 'Recording', slug: 'ep-116-missouri-civil-war-marshall-garvey', youtubeUrl: '', substackUrl: '', notes: 'Interview scheduled for 1/3/26' }
+      ],
+      audienceIdeas: [
+        { id: 'idea-1', topic: 'Great Negro League Teams Deep-Dives', ideaFrom: 'Scott Walsky', date: '2025-10-27', platform: 'Substack Chat', notes: 'Loved the team-focused issues; wants episodes on great Negro League teams.' },
+        { id: 'idea-2', topic: '1913 White Sox vs. Giants Game in Blue Rapids, Kansas', ideaFrom: 'Greg Witt', date: '2024-03-21', platform: 'Email', notes: 'Unexpected MLB game location with historical marker & field sign.' },
+        { id: 'idea-3', topic: 'Book Project: Podcast Episodes as Chapters', ideaFrom: 'Kevin Romano', date: '2024-12-31', platform: 'Email', notes: 'Long-term IP idea: compile narrative episodes into a Rounders book.' },
+        { id: 'idea-4', topic: 'Jewish Baseball History (incl. 2021 Dodgers WS team)', ideaFrom: 'Ayyshreib', date: '2021-11-02', platform: 'Podchaser', notes: 'Listener request from Podchaser.' },
+        { id: 'idea-5', topic: 'Celebrities Who Played Minor League Baseball', ideaFrom: 'MLB.com Reference', date: '2025-01-10', platform: 'Web Research', notes: 'https://www.mlb.com/news/celebrities-who-played-minor-league-baseball' },
+        { id: 'idea-6', topic: 'Jack Brickhouse Spotlight', ideaFrom: 'OOTP Mobile Game', date: '2025-02-01', platform: 'Load Screen', notes: 'Legendary Cubs broadcaster.' }
+      ],
+      revivals: [
+        { id: 'rev-1', publishedDate: '2025-07-14', videoId: 'GTxAe3NrBQs', duration: '32.8 min', title: 'Foul Play Files: Death at 13,000 Feet', url: 'https://www.youtube.com/watch?v=GTxAe3NrBQs', series: 'Foul Play Files', opusProjectId: '', status: 'Candidate #1 (Ready for OpusClip)', substackNote: 'Strongest mystery hook — pair throwback note with clip drop.' },
+        { id: 'rev-2', publishedDate: '2025-12-23', videoId: 'LBtjs9Seu6Y', duration: '26.6 min', title: 'Lights, Camera, Fastball: Nine MLB Players Who Became Actors', url: 'https://www.youtube.com/watch?v=LBtjs9Seu6Y', series: 'Cultural / Listicle', opusProjectId: '', status: 'Queued', substackNote: 'Great crossover pop-culture clips.' },
+        { id: 'rev-3', publishedDate: '2025-08-04', videoId: 'GwlICdcHQHw', duration: '18.8 min', title: 'The Top 5 Biggest Trade Deadline Deals in MLB History', url: 'https://www.youtube.com/watch?v=GwlICdcHQHw', series: 'Historical Top 5', opusProjectId: '', status: 'Queued', substackNote: 'Evergreen hot-stove / deadline clips.' },
+        { id: 'rev-4', publishedDate: '2025-12-10', videoId: 'F2zx7rhRxrc', duration: '10.3 min', title: 'Did the 1951 New York Giants Steal a Pennant?', url: 'https://www.youtube.com/watch?v=F2zx7rhRxrc', series: 'Foul Play / Deep-Dive', opusProjectId: '', status: 'Queued', substackNote: 'Tie into Shot Heard Round the World archival audio.' },
+        { id: 'rev-5', publishedDate: '2025-08-09', videoId: 'JL3WXIx6LI8', duration: '12.0 min', title: '5 Reasons Ernie Banks is in the Baseball Hall of Fame', url: 'https://www.youtube.com/watch?v=JL3WXIx6LI8', series: 'Player Spotlight', opusProjectId: '', status: 'Queued', substackNote: 'Cubs fanbase engagement.' },
+        { id: 'rev-6', publishedDate: '2025-07-23', videoId: 'aQ-mq2880Rg', duration: '6.5 min', title: 'This Week in Baseball History: July 21-27', url: 'https://www.youtube.com/watch?v=aQ-mq2880Rg', series: 'This Week in History', opusProjectId: '', status: 'Seasonal (July)', substackNote: 'Hold for July calendar.' },
+        { id: 'rev-7', publishedDate: '2025-07-17', videoId: '9PP-oAF3nI4', duration: '6.0 min', title: '(FREE PREVIEW) This Week in Baseball History: July 14-20', url: 'https://www.youtube.com/watch?v=9PP-oAF3nI4', series: 'This Week in History', opusProjectId: '', status: 'Seasonal (July)', substackNote: 'Hold for July calendar.' }
+      ],
+      clips: [
+        { id: 'clip-1', sourceEpisode: 'Foul Play Files: Death at 13,000 Feet', opusProjectId: '', clipId: 'TBD', clipTitle: 'Death at 13,000 Feet — Primary Mystery Hook', durationSec: 58, viralityScore: 92, caption: 'In 1972, a tragic flight shook baseball history. Here is the story most fans forgot. #BaseballHistory #RoundersPodcast #MLBHistory #FoulPlayFiles', targetSchedule: 'Tue/Thu/Sat 7:00 PM EST', status: 'Pending Submission' }
+      ],
+      sponsors: [
+        { id: 'sp-1', company: 'Baseball Express', url: 'https://www.baseballexpress.com/', contactName: '', email: 'customer.service@baseballexpress.com', phone: '833.908.3993', affiliate: 'Yes', stage: 'Prospect', value: '$500/mo est.', notes: 'Has affiliate program.' },
+        { id: 'sp-2', company: 'Monkey Sports (BaseballMonkey)', url: 'https://www.baseballmonkey.com/', contactName: '', email: '', phone: '', affiliate: 'Yes', stage: 'Applied / Follow-Up', value: 'Affiliate', notes: 'Filled out application for affiliate program "Ascend".' },
+        { id: 'sp-3', company: 'Better Baseball', url: 'https://betterbaseball.com/', contactName: '', email: 'Marketing@BetterBaseball.com', phone: '(800) 997-4233', affiliate: 'No', stage: 'Prospect', value: 'Direct Read', notes: 'Direct marketing email available.' },
+        { id: 'sp-4', company: 'On Deck Sports', url: 'https://www.ondecksports.com/', contactName: '', email: 'info@ondecksports.com', phone: '1-800-365-6171', affiliate: 'No', stage: 'Prospect', value: 'Direct Read', notes: 'Located in MA!' },
+        { id: 'sp-5', company: 'Baseball Seams Co.', url: 'https://www.baseballseamsco.com/', contactName: '', email: 'https://www.baseballseamsco.com/pages/contact-information', phone: '', affiliate: 'No', stage: 'Prospect', value: 'Brand Fit', notes: 'Strong vintage baseball aesthetic alignment.' },
+        { id: 'sp-6', company: 'Dugout Mugs', url: 'https://dugoutmugs.com/', contactName: '', email: 'https://dugoutmugs.com/pages/contact-us', phone: '866-457-6847', affiliate: 'No', stage: 'Prospect', value: 'Direct Read', notes: 'Great gift-season podcast sponsor fit.' },
+        { id: 'sp-7', company: 'Evo Shield', url: 'https://www.evoshield.com/en-us', contactName: '', email: '', phone: '', affiliate: 'TBD', stage: 'Prospect', value: '', notes: '' },
+        { id: 'sp-8', company: 'Baseball BBQ', url: 'https://baseballbbq.com/', contactName: '', email: 'contact@baseballbbq.com', phone: '', affiliate: 'TBD', stage: 'Prospect', value: 'Direct Read', notes: 'Great Father\'s Day / summer episode tie-in.' },
+        { id: 'sp-9', company: 'Unforgettaballs', url: 'https://www.etsy.com/shop/Unforgettaballs', contactName: '', email: '', phone: '', affiliate: 'TBD', stage: 'Prospect', value: '', notes: 'Etsy shop — memorabilia niche.' },
+        { id: 'sp-10', company: 'Inside the Batters Box', url: 'https://insidethebattersbox.com/', contactName: '', email: 'https://insidethebattersbox.com/pages/about-us', phone: '', affiliate: 'No', stage: 'Prospect', value: '', notes: '' },
+        { id: 'sp-11', company: 'SKLZ', url: 'https://sklz.com/', contactName: '', email: 'help@4implus.com', phone: '', affiliate: 'No', stage: 'Prospect', value: '', notes: '' },
+        { id: 'sp-12', company: 'Playfinity', url: 'https://playfinity.com/', contactName: '', email: 'post@playfinity.com', phone: '47 47334655', affiliate: 'No', stage: 'Prospect', value: '', notes: '' },
+        { id: 'sp-13', company: 'Lemon Ball (LeatherHead Sports)', url: 'https://www.etsy.com/shop/LemonBall', contactName: '', email: '', phone: '', affiliate: 'No', stage: 'Prospect', value: 'Brand Fit', notes: 'Vintage leather baseballs — strong Rounders fit.' },
+        { id: 'sp-14', company: 'Diamond Kinetics', url: 'https://www.diamondkinetics.com/', contactName: '', email: 'support@diamondkinetics.com', phone: '(412) 223-5341', affiliate: 'No', stage: 'Prospect', value: '', notes: '' },
+        { id: 'sp-15', company: 'PlateCrate', url: 'https://www.platecrate.com/', contactName: '', email: 'https://platecrate.gorgias.help/en-US', phone: '', affiliate: 'TBD', stage: 'Prospect', value: 'Subscription Box', notes: 'Subscription box sponsor fit.' }
+      ],
+      adReads: [
+        { id: 'ad-1', title: '30-Second Pre-Roll Template', sponsor: 'House / Open Slot', placement: 'Pre-Roll (30s)', status: 'Ready', notes: 'Script on Drive: 30-Second Ad Read Script_(Pre-Roll).docx' },
+        { id: 'ad-2', title: 'Alpha Progression Spot', sponsor: 'Alpha Progression', placement: 'Mid-Roll (60s)', status: 'Archived', notes: 'Audio on Drive: Alpha Progression Ad Jan 2025' },
+        { id: 'ad-3', title: 'Magic Mind Read', sponsor: 'Magic Mind', placement: 'Mid-Roll (60s)', status: 'Archived', notes: 'Script on Drive: Magic mind ad.docx' }
+      ],
+      guests: [
+        { id: 'g-1', name: 'Marshall Garvey', role: 'Author / Baseball Historian', topic: "Missouri's Civil War: Inside the Last All-Midwest World Series", stage: 'Scheduled', interviewDate: '2026-01-03', releaseSigned: false, episodeRef: 'Ep 116', notes: 'Interview scheduled for 1/3/26 (from Scheduling sheet).' },
+        { id: 'g-2', name: 'Ben Orlando', role: 'Baseball Historian', topic: 'Fact vs. Fiction: The 1919 Chicago White Sox', stage: 'Recorded', interviewDate: '2025-12-15', releaseSigned: true, episodeRef: 'Ep 113', notes: 'In Production — audio on Spotify draft.' },
+        { id: 'g-3', name: 'Sam Zynger', role: 'Marlins Historian', topic: 'Original Florida Marlins History', stage: 'Outreach Sent', interviewDate: '', releaseSigned: false, episodeRef: 'TBD', notes: 'Gmail thread saved in Scheduling sheet.' },
+        { id: 'g-4', name: 'Scott Bolohan', role: 'Twin Bill Publication', topic: 'Baseball Poetry & Twin Bill Publication', stage: 'Outreach Sent', interviewDate: '', releaseSigned: false, episodeRef: 'TBD', notes: 'Gmail thread saved in Scheduling sheet.' },
+        { id: 'g-5', name: 'Ramone Russell', role: 'Sony San Diego / MLB The Show', topic: 'MLB The Show & Baseball Gaming Culture', stage: 'Published', interviewDate: '2025-04-10', releaseSigned: true, episodeRef: 'Ep 102', notes: 'Full interview & transcript archived on Drive.' },
+        { id: 'g-6', name: 'Al Lautenslager', role: 'Author / Guest', topic: 'Episode 101 Interview', stage: 'Published', interviewDate: '2025-03-01', releaseSigned: true, episodeRef: 'Ep 101', notes: 'Social assets & interview archived on Drive.' },
+        { id: 'g-7', name: 'Kevin Baker', role: 'Author (The New York Game)', topic: 'The New York Game: Baseball & NYC History', stage: 'Published', interviewDate: '2024-09-15', releaseSigned: true, episodeRef: 'Archive', notes: 'Interview doc archived on Drive.' }
+      ],
+      social: {
+        channels: [
+          { id: 'ch-yt', name: 'YouTube', handle: '@RoundersPodcast', followers: 168, goal: 1000, monthlyReach: 85914, reachLabel: 'Total Views', weeklyTarget: '3 Shorts + Bi-weekly Ep (211 vids)', color: '#C83E37', livePulled: true },
+          { id: 'ch-tt', name: 'TikTok', handle: '@rounderspodcast', followers: 469, goal: 2500, monthlyReach: 4753, reachLabel: 'Total Likes', weeklyTarget: '3–5 Clips / wk (129 vids)', color: '#2B3568', livePulled: true },
+          { id: 'ch-ig', name: 'Instagram', handle: '@rounderspodcast', followers: 0, goal: 2500, monthlyReach: 0, reachLabel: 'Monthly Reach', weeklyTarget: '3 Reels + 2 Carousels (Add Meta Token)', color: '#D97706', livePulled: false },
+          { id: 'ch-fb', name: 'Facebook Page', handle: 'Rounders: A History of Baseball', followers: 0, goal: 1500, monthlyReach: 0, reachLabel: 'Monthly Reach', weeklyTarget: '3 Cross-posted Reels (Add Meta Token)', color: '#3B5998', livePulled: false },
+          { id: 'ch-sub', name: 'Substack', handle: 'rounders.substack.com', followers: 250, goal: 1000, monthlyReach: 1000, reachLabel: 'Est. Monthly Opens', weeklyTarget: '200–300 wkly opens • 54% CTR (20 RSS posts)', color: '#1A1D24', livePulled: true }
+        ],
+        cadence: [
+          { id: 'cad-1', day: 'Tuesday', task: 'Shorts / Reels Clip #1 (<= 60s, 7:00 PM EST)', done: false },
+          { id: 'cad-2', day: 'Wednesday', task: 'Substack Throwback Note or Episode Companion Post', done: false },
+          { id: 'cad-3', day: 'Thursday', task: 'Shorts / Reels Clip #2 (<= 60s, 7:00 PM EST)', done: false },
+          { id: 'cad-4', day: 'Saturday', task: 'Shorts / Reels Clip #3 + Stats Saturday Carousel', done: false },
+          { id: 'cad-5', day: 'Bi-Weekly Tue', task: 'Full Relaunch Episode Drop (YouTube + Spotify + Substack)', done: false }
+        ],
+        history: [
+          { date: '2026-12-05', youtube: 168, tiktok: 469, instagram: 0, facebook: 0, substack: 250, source: 'Live Pull (YT + TikTok + RSS)' }
+        ]
+      }
+    };
+
+    let state = loadState();
+    let activeTab = 'hq';
+    let editorialView = 'table'; // 'table' | 'kanban' | 'ideas'
+    let editorialFilterSeries = 'ALL';
+    let editorialSearch = '';
+    let sponsorFilterStage = 'ALL';
+    let sponsorSearch = '';
+
+    let rateCalc = {
+      podcastPkg: 'primary', // 'primary' | 'secondary' | 'custom' | 'none'
+      downloads30d: 1000,
+      episodesPerMonth: 4,
+      customPreRoll: true,
+      customMidRoll: true,
+      customPostRoll: false,
+      newsletterPkg: 'none', // 'none' | 'primary' | 'secondary'
+      socialAddonPerMo: 0,
+      months: 3,
+      discountPct: 10,
+      targetSponsorId: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.episodes)) {
+            if (!parsed.social) parsed.social = JSON.parse(JSON.stringify(SEED_DATA.social));
+            if (!Array.isArray(parsed.social.history)) parsed.social.history = JSON.parse(JSON.stringify(SEED_DATA.social.history));
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SEED_DATA));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('#nav-tabs .tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      render();
+    }
+
+    function statusBadgeStyle(status) {
+      const s = (status || '').toLowerCase();
+      if (s.includes('published') || s.includes('revived') || s.includes('active sponsor') || s === 'approved' || s === 'ready') {
+        return 'bg-[#E3F1E8] text-[#175B34] border-[#B6DEC5]';
+      }
+      if (s.includes('scheduled') || s.includes('candidate #1') || s.includes('negotiating') || s.includes('recorded')) {
+        return 'bg-[#FEF3C7] text-[#78350F] border-[#F4C542]';
+      }
+      if (s.includes('trim') || s.includes('declined') || s.includes('exceeds')) {
+        return 'bg-[#FDE8E8] text-[#9B1C1C] border-[#F8B4B4]';
+      }
+      if (s.includes('editing') || s.includes('recording') || s.includes('scripting') || s.includes('in opusclip') || s.includes('applied') || s.includes('draft ready') || s.includes('outreach')) {
+        return 'bg-[#E5E9F6] text-[#2B3568] border-[#B8C3E6]';
+      }
+      return 'bg-[#F2F1EC] text-[#4B5060] border-[#D6D3C9]';
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (activeTab === 'hq') root.innerHTML = renderHQ();
+      else if (activeTab === 'editorial') root.innerHTML = renderEditorial();
+      else if (activeTab === 'revival') root.innerHTML = renderRevival();
+      else if (activeTab === 'sponsors') root.innerHTML = renderSponsors();
+      else if (activeTab === 'ratecard') root.innerHTML = renderRateCard();
+      else if (activeTab === 'guests') root.innerHTML = renderGuests();
+      else if (activeTab === 'social') root.innerHTML = renderSocial();
+    }
+
+    /* ==================== 1. DUGOUT HQ OVERVIEW ==================== */
+    function renderHQ() {
+      const relaunchEps = state.episodes.filter(e => e.epNum.startsWith('Relaunch'));
+      const publishedCount = state.episodes.filter(e => e.status === 'Published').length;
+      const inProgressCount = state.episodes.filter(e => !['Pitched', 'Published'].includes(e.status)).length;
+      const pendingClips = state.clips.filter(c => c.status !== 'Published' && c.status !== 'Scheduled').length;
+      const activeSponsors = state.sponsors.filter(s => ['Applied / Follow-Up', 'Negotiating', 'Active Sponsor'].includes(s.stage)).length;
+      const unsignedReleases = state.guests.filter(g => !g.releaseSigned && g.stage !== 'Published').length;
+      const cadenceDone = state.social.cadence.filter(c => c.done).length;
+
+      const stageCounts = EPISODE_STAGES.map(st => ({
+        stage: st,
+        count: state.episodes.filter(e => e.status === st).length
+      }));
+      const totalEps = Math.max(state.episodes.length, 1);
+
+      const nextEp = state.episodes
+        .filter(e => e.status !== 'Published' && e.targetDate)
+        .sort((a, b) => a.targetDate.localeCompare(b.targetDate))[0];
+
+      const topRevival = state.revivals.find(r => r.status.includes('Candidate #1')) || state.revivals[0];
+
+      return `
+        <div class="space-y-6">
+          <!-- EDITORIAL HERO STRIP -->
+          <div class="card-vintage p-5 sm:p-6 border-l-4 border-l-[#2B3568]">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p class="font-serif-editorial text-xs font-bold uppercase tracking-widest text-[#C83E37] mb-1">Dugout HQ • Production Briefing</p>
+                <h2 class="font-display text-3xl sm:text-4xl uppercase text-[#1A1D24]">ROUNDERS REVIVAL COMMAND CENTER</h2>
+                <p class="text-sm text-[#6B7080] mt-1 max-w-2xl">
+                  Synced with your Google Drive trackers (<span class="font-medium text-[#1A1D24]">Editorial Calendar</span>, <span class="font-medium text-[#1A1D24]">Scheduling</span>, <span class="font-medium text-[#1A1D24]">Sponsor Outreach</span> &amp; <span class="font-medium text-[#1A1D24]">Reel Rules</span>). Changes auto-save locally.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="switchTab('editorial')" class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider rounded bg-[#2B3568] text-[#F2F1EC] hover:bg-[#222a54] transition">
+                  Open Editorial Calendar
+                </button>
+                <button onclick="switchTab('revival')" class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider rounded bg-[#F4C542] text-[#1A1D24] hover:bg-[#e5b52f] transition">
+                  Clip Queue (${pendingClips})
+                </button>
+              </div>
+            </div>
+            <div class="seam-divider mt-4"></div>
+          </div>
+
+          <!-- KPI CARDS -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            ${kpiCard('Total Episodes', state.episodes.length, `${relaunchEps.length} Relaunch • ${inProgressCount} Active`, 'editorial', '#2B3568')}
+            ${kpiCard('Back-Catalog', state.revivals.length, '1 Ready for OpusClip', 'revival', '#F4C542')}
+            ${kpiCard('Clip Queue', state.clips.length, `${pendingClips} awaiting approval`, 'revival', '#C83E37')}
+            ${kpiCard('Sponsor Leads', state.sponsors.length, `${activeSponsors} active / applied`, 'sponsors', '#2B3568')}
+            ${kpiCard('Guest Pipeline', state.guests.length, `${unsignedReleases} release pending`, 'guests', '#6B7080')}
+            ${kpiCard('Weekly Cadence', `${cadenceDone}/${state.social.cadence.length}`, `${publishedCount} eps published`, 'social', '#175B34')}
+          </div>
+
+          <!-- PIPELINE HEALTH BAR -->
+          <div class="card-vintage p-5">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <p class="font-serif-editorial text-xs font-bold text-[#6B7080]">Editorial Pipeline</p>
+                <h3 class="font-display text-xl uppercase text-[#1A1D24]">EPISODE STAGE DISTRIBUTION</h3>
+              </div>
+              <button onclick="editorialView='kanban'; switchTab('editorial')" class="text-xs font-semibold text-[#2B3568] hover:underline">View Kanban Board →</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+              ${stageCounts.map(sc => {
+                const pct = Math.round((sc.count / totalEps) * 100);
+                return `
+                  <div class="card-chalk p-3 flex flex-col justify-between">
+                    <span class="text-[11px] font-bold uppercase tracking-wide text-[#6B7080]">${esc(sc.stage)}</span>
+                    <div class="flex items-baseline justify-between mt-2">
+                      <span class="font-display text-2xl text-[#1A1D24]">${sc.count}</span>
+                      <span class="text-[11px] text-[#6B7080]">${pct}%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-[#E5E2D8] rounded-full mt-2 overflow-hidden">
+                      <div class="h-full bg-[#2B3568]" style="width:${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- ON DECK & ACTION CARDS -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- NEXT UP EPISODE -->
+            <div class="card-vintage p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-serif-editorial text-xs font-bold text-[#C83E37]">On Deck • Next Episode</span>
+                  ${nextEp ? `<span class="px-2 py-0.5 text-[11px] font-semibold rounded border ${statusBadgeStyle(nextEp.status)}">${esc(nextEp.status)}</span>` : ''}
+                </div>
+                ${nextEp ? `
+                  <div class="text-xs font-bold uppercase text-[#6B7080] mb-0.5">${esc(nextEp.epNum)} • ${esc(nextEp.series)} • ${esc(nextEp.targetDate)}</div>
+                  <h4 class="font-display text-2xl uppercase text-[#1A1D24] mb-2">${esc(nextEp.title)}</h4>
+                  <p class="text-xs text-[#4B5060] leading-relaxed">${esc(nextEp.hook)}</p>
+                ` : '<p class="text-xs text-[#6B7080]">All episodes published!</p>'}
+              </div>
+              ${nextEp ? `
+                <div class="mt-4 pt-3 border-t border-[#E5E2D8] flex items-center justify-between">
+                  <span class="text-[11px] text-[#6B7080]">${esc(nextEp.notes || 'Ready for prep')}</span>
+                  <button onclick="openEpisodeModal('${nextEp.id}')" class="text-xs font-bold text-[#2B3568] hover:underline">Edit →</button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- TOP REVIVAL CANDIDATE -->
+            <div class="card-vintage p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-serif-editorial text-xs font-bold text-[#2B3568]">Back-Catalog Revival #1</span>
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-[#F4C542] text-[#1A1D24]">OpusClip Ready</span>
+                </div>
+                ${topRevival ? `
+                  <div class="text-xs font-bold uppercase text-[#6B7080] mb-0.5">${esc(topRevival.series)} • ${esc(topRevival.duration)}</div>
+                  <h4 class="font-display text-2xl uppercase text-[#1A1D24] mb-2">${esc(topRevival.title)}</h4>
+                  <p class="text-xs text-[#4B5060] leading-relaxed">${esc(topRevival.substackNote || 'Submit to OpusClip using First Template; keep clips <= 60s.')}</p>
+                ` : ''}
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#E5E2D8] flex items-center justify-between">
+                ${topRevival ? `<a href="${esc(topRevival.url)}" target="_blank" class="text-xs font-bold text-[#C83E37] hover:underline">Watch on YouTube ↗</a>` : ''}
+                <button onclick="switchTab('revival')" class="text-xs font-bold text-[#2B3568] hover:underline">Manage Queue →</button>
+              </div>
+            </div>
+
+            <!-- ACTION ITEMS & GUESTS -->
+            <div class="card-vintage p-5 flex flex-col justify-between">
+              <div>
+                <span class="font-serif-editorial text-xs font-bold text-[#2B3568] block mb-2">Active Priorities</span>
+                <ul class="space-y-2.5 text-xs">
+                  <li class="flex items-start gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#C83E37] mt-1.5 shrink-0"></span>
+                    <div><strong class="text-[#1A1D24]">OpusClip Draft Gate:</strong> ${pendingClips} clip(s) pending submission/approval. Keep all reels &le; 60s.</div>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#F4C542] mt-1.5 shrink-0"></span>
+                    <div><strong class="text-[#1A1D24]">Guest Releases:</strong> ${unsignedReleases} active guest(s) still need signed Podcast Guest Release Form.</div>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#2B3568] mt-1.5 shrink-0"></span>
+                    <div><strong class="text-[#1A1D24]">Sponsor Follow-up:</strong> Monkey Sports (Ascend affiliate) applied; 14 other prospects ready for outreach.</div>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#175B34] mt-1.5 shrink-0"></span>
+                    <div><strong class="text-[#1A1D24]">Audience Ideas:</strong> ${state.audienceIdeas.length} listener-submitted topics ready to promote to the calendar.</div>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[#E5E2D8] flex items-center justify-between">
+                <button onclick="switchTab('guests')" class="text-xs font-bold text-[#2B3568] hover:underline">Guest Pipeline →</button>
+                <button onclick="switchTab('sponsors')" class="text-xs font-bold text-[#2B3568] hover:underline">Sponsors →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function kpiCard(label, value, sub, tab, accent) {
+      return `
+        <button onclick="switchTab('${tab}')" class="card-vintage p-4 text-left hover:border-[#2B3568] transition group">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#6B7080]">${esc(label)}</span>
+            <span class="w-2 h-2 rounded-full" style="background:${accent}"></span>
+          </div>
+          <div class="font-display text-3xl text-[#1A1D24] group-hover:text-[#2B3568] transition">${esc(value)}</div>
+          <div class="text-[11px] text-[#6B7080] mt-1 truncate">${esc(sub)}</div>
+        </button>
+      `;
+    }
+
+    /* ==================== 2. EDITORIAL CALENDAR ==================== */
+    function renderEditorial() {
+      const filtered = state.episodes.filter(ep => {
+        if (editorialFilterSeries !== 'ALL' && ep.series !== editorialFilterSeries) return false;
+        if (editorialSearch) {
+          const q = editorialSearch.toLowerCase();
+          return (ep.title + ' ' + ep.epNum + ' ' + ep.hook + ' ' + ep.series + ' ' + ep.notes).toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-serif-editorial text-xs font-bold text-[#C83E37]">Editorial Calendar &amp; Pipeline</p>
+              <h2 class="font-display text-3xl uppercase text-[#1A1D24]">EPISODE SCHEDULE &amp; RELAUNCH SLATE</h2>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="inline-flex rounded border border-[#D6D3C9] bg-white overflow-hidden">
+                <button onclick="editorialView='table'; render()" class="px-3 py-1.5 text-xs font-bold ${editorialView==='table' ? 'bg-[#2B3568] text-[#F2F1EC]' : 'text-[#6B7080] hover:bg-[#F2F1EC]'}">Table</button>
+                <button onclick="editorialView='kanban'; render()" class="px-3 py-1.5 text-xs font-bold ${editorialView==='kanban' ? 'bg-[#2B3568] text-[#F2F1EC]' : 'text-[#6B7080] hover:bg-[#F2F1EC]'}">Kanban</button>
+                <button onclick="editorialView='ideas'; render()" class="px-3 py-1.5 text-xs font-bold ${editorialView==='ideas' ? 'bg-[#2B3568] text-[#F2F1EC]' : 'text-[#6B7080] hover:bg-[#F2F1EC]'}">Audience Ideas (${state.audienceIdeas.length})</button>
+              </div>
+              <button onclick="openEpisodeModal()" class="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded bg-[#F4C542] text-[#1A1D24] hover:bg-[#e5b52f]">
+                + New Episode
+              </button>
+            </div>
+          </div>
+
+          ${editorialView !== 'ideas' ? `
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" value="${esc(editorialSearch)}" oninput="editorialSearch=this.value; render()" placeholder="Search episodes, hooks, notes..." class="px-3 py-1.5 rounded border border-[#D6D3C9] bg-white w-full sm:w-64 focus:outline-none focus:border-[#2B3568]" />
+              <select onchange="editorialFilterSeries=this.value; render()" class="px-3 py-1.5 rounded border border-[#D6D3C9] bg-white focus:outline-none focus:border-[#2B3568]">
+                <option value="ALL">All Series (${state.episodes.length})</option>
+                ${SERIES_LIST.map(s => `<option value="${esc(s)}" ${editorialFilterSeries===s?'selected':''}>${esc(s)}</option>`).join('')}
+              </select>
+              <span class="text-xs text-[#6B7080] ml-auto">Showing ${filtered.length} of ${state.episodes.length} episodes</span>
+            </div>
+          ` : ''}
+
+          ${editorialView === 'table' ? renderEditorialTable(filtered) : ''}
+          ${editorialView === 'kanban' ? renderEditorialKanban(filtered) : ''}
+          ${editorialView === 'ideas' ? renderAudienceIdeas() : ''}
+        </div>
+      `;
+    }
+
+    function renderEditorialTable(list) {
+      return `
+        <div class="card-vintage overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr class="bg-[#2B3568] text-[#F2F1EC] text-[11px] uppercase tracking-wider">
+                  <th class="py-2.5 px-3 font-bold">Ep #</th>
+                  <th class="py-2.5 px-3 font-bold">Target Date</th>
+                  <th class="py-2.5 px-3 font-bold">Series</th>
+                  <th class="py-2.5 px-3 font-bold">Working Title &amp; Hook</th>
+                  <th class="py-2.5 px-3 font-bold">Status</th>
+                  <th class="py-2.5 px-3 font-bold">Notes</th>
+                  <th class="py-2.5 px-3 font-bold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5E2D8] text-xs">
+                ${list.map(ep => `
+                  <tr class="hover:bg-[#FAF9F5] transition">
+                    <td class="py-3 px-3 font-bold text-[#2B3568] whitespace-nowrap">${esc(ep.epNum)}</td>
+                    <td class="py-3 px-3 font-mono text-[12px] text-[#4B5060] whitespace-nowrap">${esc(ep.targetDate || 'TBD')}</td>
+                    <td class="py-3 px-3 whitespace-nowrap">
+                      <span class="px-2 py-0.5 text-[11px] font-semibold rounded bg-[#F2F1EC] border border-[#D6D3C9] text-[#1A1D24]">${esc(ep.series)}</span>
+                    </td>
+                    <td class="py-3 px-3 max-w-md">
+                      <div class="font-bold text-[#1A1D24] text-[13px]">${esc(ep.title)}</div>
+                      <div class="text-[12px] text-[#6B7080] mt-0.5 line-clamp-2">${esc(ep.hook)}</div>
+                    </td>
+                    <td class="py-3 px-3 whitespace-nowrap">
+                      <select onchange="updateEpisodeStatus('${ep.id}', this.value)" class="px-2 py-1 text-[11px] font-bold rounded border cursor-pointer ${statusBadgeStyle(ep.status)}">
+                        ${EPISODE_STAGES.map(st => `<option value="${esc(st)}" ${ep.status===st?'selected':''}>${esc(st)}</option>`).join('')}
+                      </select>
+                    </td>
+                    <td class="py-3 px-3 text-[#6B7080] max-w-[180px]">${esc(ep.notes)}</td>
+                    <td class="py-3 px-3 text-right whitespace-nowrap">
+                      <button onclick="openEpisodeModal('${ep.id}')" class="text-[#2B3568] font-bold hover:underline mr-2">Edit</button>
+                      <button onclick="deleteEpisode('${ep.id}')" class="text-[#C83E37] hover:underline">Del</button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEditorialKanban(list) {
+      return `
+        <div class="flex gap-3 overflow-x-auto pb-3 scrollbar-thin">
+          ${EPISODE_STAGES.map(stage => {
+            const items = list.filter(e => e.status === stage);
+            return `
+              <div class="w-64 shrink-0 card-chalk p-3 flex flex-col">
+                <div class="flex items-center justify-between pb-2 mb-2.5 border-b border-[#D6D3C9]">
+                  <span class="font-display text-base uppercase text-[#2B3568]">${esc(stage)}</span>
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-[#2B3568] text-[#F2F1EC]">${items.length}</span>
+                </div>
+                <div class="space-y-2.5 flex-1">
+                  ${items.length === 0 ? `<div class="text-[11px] text-[#6B7080] italic py-4 text-center">No episodes</div>` : items.map(ep => {
+                    const idx = EPISODE_STAGES.indexOf(ep.status);
+                    const nextSt = idx < EPISODE_STAGES.length - 1 ? EPISODE_STAGES[idx + 1] : null;
+                    return `
+                      <div class="bg-white border border-[#D6D3C9] rounded p-3 shadow-xs hover:border-[#2B3568] transition">
+                        <div class="flex items-center justify-between gap-1 text-[11px] font-bold text-[#6B7080] mb-1">
+                          <span class="text-[#2B3568]">${esc(ep.epNum)}</span>
+                          <span>${esc(ep.targetDate || 'TBD')}</span>
+                        </div>
+                        <div class="font-bold text-xs text-[#1A1D24] leading-snug mb-1.5 cursor-pointer hover:text-[#2B3568]" onclick="openEpisodeModal('${ep.id}')">${esc(ep.title)}</div>
+                        <div class="text-[11px] text-[#6B7080] mb-2">${esc(ep.series)}</div>
+                        <div class="flex items-center justify-between pt-2 border-t border-[#F2F1EC]">
+                          <button onclick="openEpisodeModal('${ep.id}')" class="text-[11px] font-semibold text-[#6B7080] hover:text-[#1A1D24]">Details</button>
+                          ${nextSt ? `<button onclick="updateEpisodeStatus('${ep.id}','${nextSt}')" class="text-[11px] font-bold text-[#2B3568] hover:text-[#C83E37]">Move → ${esc(nextSt)}</button>` : `<span class="text-[11px] font-bold text-[#175B34]">Done ✓</span>`}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderAudienceIdeas() {
+      return `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-[#6B7080]">Listener-submitted episode ideas imported from <strong>Rounders Scheduling.xlsx</strong>. Promote any idea directly to the Editorial Calendar.</p>
+            <button onclick="openIdeaModal()" class="px-3 py-1.5 text-xs font-bold rounded bg-[#2B3568] text-[#F2F1EC]">+ Add Idea</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${state.audienceIdeas.map(idea => `
+              <div class="card-vintage p-4 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-[11px] text-[#6B7080] mb-1">
+                    <span class="font-bold text-[#2B3568]">${esc(idea.platform)}</span>
+                    <span>${esc(idea.date)}</span>
+                  </div>
+                  <h4 class="font-bold text-sm text-[#1A1D24] mb-1">${esc(idea.topic)}</h4>
+                  <p class="text-xs text-[#6B7080] mb-2">Submitted by <strong class="text-[#1A1D24]">${esc(idea.ideaFrom)}</strong></p>
+                  <p class="text-xs text-[#4B5060] leading-relaxed">${esc(idea.notes)}</p>
+                </div>
+                <div class="mt-3 pt-2.5 border-t border-[#E5E2D8] flex items-center justify-between">
+                  <button onclick="promoteIdea('${idea.id}')" class="px-2.5 py-1 text-[11px] font-bold uppercase rounded bg-[#F4C542] text-[#1A1D24] hover:bg-[#e5b52f]">
+                    Promote to Calendar →
+                  </button>
+                  <button onclick="deleteIdea('${idea.id}')" class="text-[11px] text-[#C83E37] hover:underline">Remove</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== 3. REVIVAL & CLIP QUEUE ==================== */
+    function renderRevival() {
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-serif-editorial text-xs font-bold text-[#C83E37]">OpusClip &amp; Short-Form Publishing</p>
+              <h2 class="font-display text-3xl uppercase text-[#1A1D24]">BACK-CATALOG REVIVAL &amp; CLIP QUEUE</h2>
+            </div>
+            <button onclick="openClipModal()" class="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded bg-[#F4C542] text-[#1A1D24] hover:bg-[#e5b52f]">
+              + Add Clip to Queue
+            </button>
+          </div>
+
+          <!-- REEL RULES GUARDRAIL BANNER -->
+          <div class="card-chalk p-4 border-l-4 border-l-[#C83E37]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-display text-base uppercase text-[#1A1D24]">ROUNDERS REEL RULES — ACTIVE GUARDRAILS</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#2B3568] text-[#F2F1EC]">Template: First Template • No AI Music</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs text-[#4B5060]">
+              <div><strong class="text-[#1A1D24]">1. &le; 60s Hard Cap:</strong> Target ~59.5s for Shorts, Reels &amp; TikTok eligibility.</div>
+              <div><strong class="text-[#1A1D24]">2. Draft &amp; Approve Gate:</strong> Never schedule until Jeffrey explicitly approves clip + copy.</div>
+              <div><strong class="text-[#1A1D24]">3. Brand Hashtags:</strong> Always use #BaseballHistory #RoundersPodcast #MLBHistory.</div>
+              <div><strong class="text-[#1A1D24]">4. Verified Accounts:</strong> YouTube, TikTok, IG, FB Rounders accounts only.</div>
+            </div>
+          </div>
+
+          <!-- SHORT-FORM CLIP QUEUE -->
+          <div class="space-y-3">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">SHORT-FORM CLIP QUEUE (${state.clips.length})</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${state.clips.map(clip => {
+                const tooLong = Number(clip.durationSec) > 60;
+                return `
+                  <div class="card-vintage p-4 flex flex-col justify-between ${tooLong ? 'border-[#C83E37] border-2' : ''}">
+                    <div>
+                      <div class="flex items-start justify-between gap-2 mb-2">
+                        <div>
+                          <div class="text-[11px] font-bold uppercase text-[#6B7080]">${esc(clip.sourceEpisode)}</div>
+                          <h4 class="font-bold text-sm text-[#1A1D24] mt-0.5">${esc(clip.clipTitle)}</h4>
+                        </div>
+                        <span class="px-2 py-0.5 text-[11px] font-bold rounded border whitespace-nowrap ${statusBadgeStyle(clip.status)}">${esc(clip.status)}</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-2 my-2 text-xs">
+                        <span class="px-2 py-0.5 rounded font-mono font-bold ${tooLong ? 'bg-[#C83E37] text-white' : 'bg-[#F2F1EC] text-[#1A1D24] border border-[#D6D3C9]'}">
+                          ${esc(clip.durationSec)}s ${tooLong ? '⚠ EXCEEDS 60s — TRIM' : '✓ <= 60s'}
+                        </span>
+                        <span class="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#78350F] font-bold border border-[#F4C542]">Virality: ${esc(clip.viralityScore || '—')}</span>
+                        <span class="text-[#6B7080]">Schedule: <strong class="text-[#1A1D24]">${esc(clip.targetSchedule)}</strong></span>
+                      </div>
+                      <div class="bg-[#FAF9F5] border border-[#E5E2D8] rounded p-2.5 text-xs text-[#4B5060] leading-relaxed">
+                        ${esc(clip.caption)}
+                      </div>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-[#E5E2D8] flex flex-wrap items-center justify-between gap-2">
+                      <select onchange="updateClipStatus('${clip.id}', this.value)" class="px-2 py-1 text-[11px] font-bold rounded border border-[#D6D3C9] bg-white">
+                        ${CLIP_STAGES.map(st => `<option value="${esc(st)}" ${clip.status===st?'selected':''}>${esc(st)}</option>`).join('')}
+                      </select>
+                      <div class="flex items-center gap-2">
+                        ${clip.status !== 'Approved' && clip.status !== 'Scheduled' && clip.status !== 'Published' && !tooLong ? `
+                          <button onclick="updateClipStatus('${clip.id}', 'Approved')" class="px-2.5 py-1 text-[11px] font-bold rounded bg-[#175B34] text-white hover:bg-[#114627]">Approve ✓</button>
+                        ` : ''}
+                        <button onclick="openClipModal('${clip.id}')" class="text-xs font-bold text-[#2B3568] hover:underline">Edit</button>
+                        <button onclick="deleteClip('${clip.id}')" class="text-xs text-[#C83E37] hover:underline">Del</button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- BACK-CATALOG REVIVAL TABLE -->
+          <div class="space-y-3">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">BACK-CATALOG REVIVAL CANDIDATES (${state.revivals.length})</h3>
+            <div class="card-vintage overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[780px]">
+                  <thead>
+                    <tr class="bg-[#2B3568] text-[#F2F1EC] text-[11px] uppercase tracking-wider">
+                      <th class="py-2.5 px-3">Published</th>
+                      <th class="py-2.5 px-3">Title &amp; YouTube</th>
+                      <th class="py-2.5 px-3">Duration</th>
+                      <th class="py-2.5 px-3">Series / Theme</th>
+                      <th class="py-2.5 px-3">OpusClip ID</th>
+                      <th class="py-2.5 px-3">Revival Status</th>
+                      <th class="py-2.5 px-3">Substack Throwback Note</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#E5E2D8] text-xs">
+                    ${state.revivals.map(r => `
+                      <tr class="hover:bg-[#FAF9F5]">
+                        <td class="py-3 px-3 font-mono text-[#6B7080] whitespace-nowrap">${esc(r.publishedDate)}</td>
+                        <td class="py-3 px-3">
+                          <div class="font-bold text-[#1A1D24]">${esc(r.title)}</div>
+                          <a href="${esc(r.url)}" target="_blank" class="text-[11px] font-semibold text-[#C83E37] hover:underline">YouTube (${esc(r.videoId)}) ↗</a>
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap font-mono">${esc(r.duration)}</td>
+                        <td class="py-3 px-3 whitespace-nowrap">${esc(r.series)}</td>
+                        <td class="py-3 px-3">
+                          <input type="text" value="${esc(r.opusProjectId)}" onchange="updateRevivalField('${r.id}','opusProjectId',this.value)" placeholder="Paste ID..." class="w-28 px-2 py-1 text-[11px] rounded border border-[#D6D3C9] bg-white font-mono" />
+                        </td>
+                        <td class="py-3 px-3 whitespace-nowrap">
+                          <select onchange="updateRevivalField('${r.id}','status',this.value)" class="px-2 py-1 text-[11px] font-bold rounded border ${statusBadgeStyle(r.status)}">
+                            ${REVIVAL_STAGES.map(st => `<option value="${esc(st)}" ${r.status===st?'selected':''}>${esc(st)}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td class="py-3 px-3 text-[#4B5060] max-w-xs">${esc(r.substackNote)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== 4. SPONSORS & AD READS ==================== */
+    function renderSponsors() {
+      const filtered = state.sponsors.filter(s => {
+        if (sponsorFilterStage !== 'ALL' && s.stage !== sponsorFilterStage) return false;
+        if (sponsorSearch) {
+          const q = sponsorSearch.toLowerCase();
+          return (s.company + ' ' + s.email + ' ' + s.notes + ' ' + s.stage).toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-serif-editorial text-xs font-bold text-[#C83E37]">Monetization &amp; Partnerships</p>
+              <h2 class="font-display text-3xl uppercase text-[#1A1D24]">SPONSOR OUTREACH &amp; AD READ INVENTORY</h2>
+            </div>
+            <button onclick="openSponsorModal()" class="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded bg-[#F4C542] text-[#1A1D24] hover:bg-[#e5b52f]">
+              + Add Sponsor Prospect
+            </button>
+          </div>
+
+          <!-- AD READ INVENTORY -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${state.adReads.map(ad => `
+              <div class="card-vintage p-4 border-t-4 border-t-[#2B3568]">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[11px] font-bold uppercase text-[#6B7080]">${esc(ad.placement)}</span>
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded border ${statusBadgeStyle(ad.status)}">${esc(ad.status)}</span>
+                </div>
+                <h4 class="font-bold text-sm text-[#1A1D24]">${esc(ad.title)}</h4>
+                <p class="text-xs text-[#2B3568] font-medium mt-0.5">${esc(ad.sponsor)}</p>
+                <p class="text-[11px] text-[#6B7080] mt-1.5">${esc(ad.notes)}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- FILTERS -->
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" value="${esc(sponsorSearch)}" oninput="sponsorSearch=this.value; render()" placeholder="Search sponsor companies, notes..." class="px-3 py-1.5 rounded border border-[#D6D3C9] bg-white w-full sm:w-64 focus:outline-none focus:border-[#2B3568]" />
+            <select onchange="sponsorFilterStage=this.value; render()" class="px-3 py-1.5 rounded border border-[#D6D3C9] bg-white">
+              <option value="ALL">All Stages (${state.sponsors.length})</option>
+              ${SPONSOR_STAGES.map(st => `<option value="${esc(st)}" ${sponsorFilterStage===st?'selected':''}>${esc(st)}</option>`).join('')}
+            </select>
+            <span class="text-xs text-[#6B7080] ml-auto">Imported from Rounders Sponsor Outreach.xlsx • ${filtered.length} shown</span>
+          </div>
+
+          <!-- SPONSORS TABLE -->
+          <div class="card-vintage overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[820px]">
+                <thead>
+                  <tr class="bg-[#2B3568] text-[#F2F1EC] text-[11px] uppercase tracking-wider">
+                    <th class="py-2.5 px-3">Company</th>
+                    <th class="py-2.5 px-3">Contact</th>
+                    <th class="py-2.5 px-3">Affiliate?</th>
+                    <th class="py-2.5 px-3">Stage</th>
+                    <th class="py-2.5 px-3">Deal / Notes</th>
+                    <th class="py-2.5 px-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E5E2D8] text-xs">
+                  ${filtered.map(s => `
+                    <tr class="hover:bg-[#FAF9F5]">
+                      <td class="py-3 px-3">
+                        <div class="font-bold text-[#1A1D24]">${esc(s.company)}</div>
+                        ${s.url ? `<a href="${esc(s.url)}" target="_blank" class="text-[11px] text-[#2B3568] hover:underline truncate block max-w-[200px]">${esc(s.url.replace(/^https?:\/\/(www\.)?/, ''))} ↗</a>` : ''}
+                      </td>
+                      <td class="py-3 px-3">
+                        ${s.email ? (s.email.startsWith('http')
+                          ? `<a href="${esc(s.email)}" target="_blank" class="text-[#2B3568] hover:underline">Contact Form ↗</a>`
+                          : `<div class="font-mono text-[11px] text-[#1A1D24]">${esc(s.email)}</div>`) : '<span class="text-[#6B7080]">—</span>'}
+                        ${s.phone ? `<div class="text-[11px] text-[#6B7080]">${esc(s.phone)}</div>` : ''}
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        <span class="px-2 py-0.5 text-[11px] font-bold rounded ${s.affiliate==='Yes' ? 'bg-[#E3F1E8] text-[#175B34]' : 'bg-[#F2F1EC] text-[#6B7080]'}">${esc(s.affiliate || 'TBD')}</span>
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        <select onchange="updateSponsorStage('${s.id}', this.value)" class="px-2 py-1 text-[11px] font-bold rounded border ${statusBadgeStyle(s.stage)}">
+                          ${SPONSOR_STAGES.map(st => `<option value="${esc(st)}" ${s.stage===st?'selected':''}>${esc(st)}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="py-3 px-3 max-w-xs">
+                        ${s.value ? `<span class="font-bold text-[#1A1D24] mr-1">${esc(s.value)}</span>` : ''}
+                        <span class="text-[#6B7080]">${esc(s.notes)}</span>
+                      </td>
+                      <td class="py-3 px-3 text-right whitespace-nowrap">
+                        <button onclick="openSponsorModal('${s.id}')" class="text-[#2B3568] font-bold hover:underline mr-2">Edit</button>
+                        <button onclick="deleteSponsor('${s.id}')" class="text-[#C83E37] hover:underline">Del</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== 4B. SPONSOR RATE CARD CALCULATOR ==================== */
+    function calcRateCard() {
+      const dlScale = Math.max(1, Number(rateCalc.downloads30d || 1000) / 1000);
+      const eps = Math.max(1, Number(rateCalc.episodesPerMonth || 4));
+      let podcastPerEp = 0;
+      let podcastLabel = 'No Podcast Spots';
+      const deliverables = [];
+
+      if (rateCalc.podcastPkg === 'primary') {
+        // Rate Card Option #1: $172/mo for 4 eps @ 1k DLs ($43/ep = $18 pre + $25 mid)
+        podcastPerEp = 43 * dlScale;
+        podcastLabel = 'Option #1: Primary Sponsor w/ Pre-Roll';
+        deliverables.push(`15-second Pre-Roll ad (${eps} eps/mo)`);
+        deliverables.push(`45-second Mid-Roll ad (${eps} eps/mo)`);
+        deliverables.push('Featured sponsor ad + website link on Show Notes page');
+      } else if (rateCalc.podcastPkg === 'secondary') {
+        // Rate Card Option #2: $140/mo for 4 eps @ 1k DLs ($35/ep = $10 post + $25 mid)
+        podcastPerEp = 35 * dlScale;
+        podcastLabel = 'Option #2: Secondary Sponsor w/ Post-Roll';
+        deliverables.push(`45-second Mid-Roll ad (${eps} eps/mo)`);
+        deliverables.push(`15-second Post-Roll ad (${eps} eps/mo)`);
+        deliverables.push('Featured sponsor ad + website link on Show Notes page');
+      } else if (rateCalc.podcastPkg === 'custom') {
+        podcastLabel = 'Option #3: Custom A La Carte Podcast Spots';
+        if (rateCalc.customPreRoll) { podcastPerEp += 18 * dlScale; deliverables.push(`15-second Pre-Roll ($${Math.round(18 * dlScale)}/ep)`); }
+        if (rateCalc.customMidRoll) { podcastPerEp += 25 * dlScale; deliverables.push(`45-second Mid-Roll ($${Math.round(25 * dlScale)}/ep)`); }
+        if (rateCalc.customPostRoll) { podcastPerEp += 10 * dlScale; deliverables.push(`10-second Post-Roll ($${Math.round(10 * dlScale)}/ep)`); }
+      }
+
+      const podcastMonthly = Math.round(podcastPerEp * eps);
+
+      let newsletterMonthly = 0;
+      if (rateCalc.newsletterPkg === 'primary') {
+        newsletterMonthly = 80;
+        deliverables.push('Newsletter Primary Banner: 30-word ad + 100×100 graphic + link in "This Week\'s Sponsor" header (8 emails/mo: Main + Bonus)');
+      } else if (rateCalc.newsletterPkg === 'secondary') {
+        newsletterMonthly = 40;
+        deliverables.push('Newsletter Secondary Footer: 10-word summary + link in "Support our Sponsors" footer (8 emails/mo: Main + Bonus)');
+      }
+
+      const socialMonthly = Math.max(0, Number(rateCalc.socialAddonPerMo || 0));
+      if (socialMonthly > 0) {
+        deliverables.push(`Short-Form Social Shoutout Add-On across YouTube Shorts, TikTok, IG Reels & FB ($${socialMonthly}/mo)`);
+      }
+
+      const months = Math.max(1, Number(rateCalc.months || 1));
+      const discountPct = Math.max(0, Math.min(50, Number(rateCalc.discountPct || 0)));
+      const grossMonthly = podcastMonthly + newsletterMonthly + socialMonthly;
+      const grossTotal = grossMonthly * months;
+      const savings = Math.round(grossTotal * (discountPct / 100));
+      const netTotal = grossTotal - savings;
+      const netMonthly = Math.round(netTotal / months);
+      const effectivePerEp = eps > 0 ? Math.round((netMonthly / eps) * 100) / 100 : 0;
+
+      return {
+        dlScale, eps, podcastLabel, podcastMonthly, newsletterMonthly, socialMonthly,
+        months, discountPct, grossMonthly, grossTotal, savings, netTotal, netMonthly,
+        effectivePerEp, deliverables
+      };
+    }
+
+    function renderRateCard() {
+      const q = calcRateCard();
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-serif-editorial text-xs font-bold text-[#C83E37]">Live Sales Call Tool • Official Rounders Show Rate Card</p>
+              <h2 class="font-display text-3xl uppercase text-[#1A1D24]">SPONSOR RATE CARD CALCULATOR</h2>
+              <p class="text-xs text-[#6B7080] mt-0.5">Built directly from <strong>Rounders Show Rate Card.pdf</strong> — configure packages live on a call and copy the proposal in one click.</p>
+            </div>
+            <button onclick="switchTab('sponsors')" class="px-3 py-1.5 text-xs font-bold uppercase rounded border border-[#2B3568] text-[#2B3568] bg-white hover:bg-[#F2F1EC]">
+              ← Back to Sponsor Pipeline
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- LEFT: CONFIGURATOR -->
+            <div class="lg:col-span-7 space-y-4">
+              <!-- PODCAST PACKAGE -->
+              <div class="card-vintage p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-xl uppercase text-[#2B3568]">1. PODCAST EPISODE PACKAGE</h3>
+                  <span class="text-[11px] font-bold text-[#6B7080]">Baked-in forever • Max 3 sponsors/ep</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  ${ratePkgBtn('primary', 'Option #1: Primary (Pre + Mid)', `$${Math.round(43 * q.dlScale * q.eps)}/mo`, '15s Pre-roll + 45s Mid-roll + Show Notes')}
+                  ${ratePkgBtn('secondary', 'Option #2: Secondary (Mid + Post)', `$${Math.round(35 * q.dlScale * q.eps)}/mo`, '45s Mid-roll + 15s Post-roll + Show Notes')}
+                  ${ratePkgBtn('custom', 'Option #3: Custom A La Carte', 'Pick individual spots', 'Pre ($18) • Mid ($25) • Post ($10) CPM')}
+                  ${ratePkgBtn('none', 'Newsletter / Social Only', '$0/mo podcast', 'Skip podcast audio reads')}
+                </div>
+
+                ${rateCalc.podcastPkg === 'custom' ? `
+                  <div class="p-3 bg-[#FAF9F5] border border-[#D6D3C9] rounded flex flex-wrap gap-4 text-xs">
+                    <label class="flex items-center gap-2 font-semibold cursor-pointer">
+                      <input type="checkbox" ${rateCalc.customPreRoll ? 'checked' : ''} onchange="rateCalc.customPreRoll=this.checked; render()" class="accent-[#2B3568]" />
+                      15s Pre-Roll ($${Math.round(18 * q.dlScale)}/ep)
+                    </label>
+                    <label class="flex items-center gap-2 font-semibold cursor-pointer">
+                      <input type="checkbox" ${rateCalc.customMidRoll ? 'checked' : ''} onchange="rateCalc.customMidRoll=this.checked; render()" class="accent-[#2B3568]" />
+                      45s Mid-Roll ($${Math.round(25 * q.dlScale)}/ep)
+                    </label>
+                    <label class="flex items-center gap-2 font-semibold cursor-pointer">
+                      <input type="checkbox" ${rateCalc.customPostRoll ? 'checked' : ''} onchange="rateCalc.customPostRoll=this.checked; render()" class="accent-[#2B3568]" />
+                      10s Post-Roll ($${Math.round(10 * q.dlScale)}/ep)
+                    </label>
+                  </div>
+                ` : ''}
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#E5E2D8]">
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-bold text-[#1A1D24]">30-Day Downloads / Ep (CPM Scale)</span>
+                      <span class="font-mono font-bold text-[#C83E37]">${Number(rateCalc.downloads30d).toLocaleString()}</span>
+                    </div>
+                    <input type="range" min="1000" max="10000" step="250" value="${rateCalc.downloads30d}" oninput="rateCalc.downloads30d=Number(this.value); render()" class="w-full accent-[#2B3568]" />
+                    <div class="flex justify-between text-[10px] text-[#6B7080]"><span>1,000 (Base Rate Card)</span><span>5,000</span><span>10,000</span></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs mb-1">
+                      <span class="font-bold text-[#1A1D24]">Episodes / Month</span>
+                      <span class="font-mono font-bold text-[#2B3568]">${rateCalc.episodesPerMonth} eps</span>
+                    </div>
+                    <input type="range" min="1" max="8" step="1" value="${rateCalc.episodesPerMonth}" oninput="rateCalc.episodesPerMonth=Number(this.value); render()" class="w-full accent-[#2B3568]" />
+                    <div class="flex justify-between text-[10px] text-[#6B7080]"><span>1 ep</span><span>2 (Bi-weekly)</span><span>4 (Rate Card)</span><span>8</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- NEWSLETTER & SOCIAL ADD-ONS -->
+              <div class="card-vintage p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-xl uppercase text-[#2B3568]">2. EMAIL NEWSLETTER &amp; SOCIAL ADD-ONS</h3>
+                  <span class="text-[11px] font-bold text-[#6B7080]">200–300 wkly opens • 54% CTR</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <button onclick="rateCalc.newsletterPkg='none'; render()" class="p-3 rounded border text-left transition ${rateCalc.newsletterPkg==='none' ? 'border-[#2B3568] bg-[#E5E9F6]/50 ring-1 ring-[#2B3568]' : 'border-[#D6D3C9] bg-white hover:border-[#2B3568]'}">
+                    <div class="font-bold text-xs text-[#1A1D24]">No Newsletter</div>
+                    <div class="font-display text-lg text-[#6B7080] mt-0.5">$0/mo</div>
+                  </button>
+                  <button onclick="rateCalc.newsletterPkg='primary'; render()" class="p-3 rounded border text-left transition ${rateCalc.newsletterPkg==='primary' ? 'border-[#2B3568] bg-[#E5E9F6]/50 ring-1 ring-[#2B3568]' : 'border-[#D6D3C9] bg-white hover:border-[#2B3568]'}">
+                    <div class="font-bold text-xs text-[#1A1D24]">Primary Banner</div>
+                    <div class="font-display text-lg text-[#2B3568] mt-0.5">$80/mo</div>
+                    <div class="text-[10px] text-[#6B7080]">Header + 100×100 img (8 emails)</div>
+                  </button>
+                  <button onclick="rateCalc.newsletterPkg='secondary'; render()" class="p-3 rounded border text-left transition ${rateCalc.newsletterPkg==='secondary' ? 'border-[#2B3568] bg-[#E5E9F6]/50 ring-1 ring-[#2B3568]' : 'border-[#D6D3C9] bg-white hover:border-[#2B3568]'}">
+                    <div class="font-bold text-xs text-[#1A1D24]">Secondary Footer</div>
+                    <div class="font-display text-lg text-[#2B3568] mt-0.5">$40/mo</div>
+                    <div class="text-[10px] text-[#6B7080]">10-word + link (8 emails)</div>
+                  </button>
+                </div>
+                <div class="pt-2 border-t border-[#E5E2D8] flex flex-wrap items-center justify-between gap-3">
+                  <div class="text-xs">
+                    <strong class="text-[#1A1D24]">Short-Form Social Shoutout Add-On ($/mo)</strong>
+                    <div class="text-[11px] text-[#6B7080]">Optional sponsor mention / pinned comment on Reels, Shorts &amp; TikTok</div>
+                  </div>
+                  <input type="number" min="0" step="25" value="${rateCalc.socialAddonPerMo}" onchange="rateCalc.socialAddonPerMo=Number(this.value||0); render()" class="w-28 px-2.5 py-1.5 rounded border border-[#D6D3C9] font-mono font-bold text-right" />
+                </div>
+              </div>
+
+              <!-- CAMPAIGN TERM & DISCOUNT -->
+              <div class="card-vintage p-5 space-y-3">
+                <h3 class="font-display text-xl uppercase text-[#2B3568]">3. CAMPAIGN TERM &amp; MULTI-MONTH DISCOUNT</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <div class="text-xs font-bold text-[#1A1D24] mb-1.5">Commitment Length</div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                      ${[1, 3, 6, 12].map(m => `
+                        <button onclick="rateCalc.months=${m}; rateCalc.discountPct=${m===1?0:m===3?10:m===6?15:20}; render()" class="py-1.5 text-xs font-bold rounded border ${rateCalc.months===m ? 'bg-[#2B3568] text-[#F2F1EC] border-[#2B3568]' : 'bg-white text-[#1A1D24] border-[#D6D3C9] hover:border-[#2B3568]'}">${m} Mo</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs mb-1.5">
+                      <span class="font-bold text-[#1A1D24]">Bundle Discount</span>
+                      <span class="font-mono font-bold text-[#175B34]">${rateCalc.discountPct}% off</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                      ${[0, 10, 15, 20].map(d => `
+                        <button onclick="rateCalc.discountPct=${d}; render()" class="py-1.5 text-xs font-bold rounded border ${rateCalc.discountPct===d ? 'bg-[#F4C542] text-[#1A1D24] border-[#F4C542]' : 'bg-white text-[#1A1D24] border-[#D6D3C9] hover:border-[#2B3568]'}">${d}%</button>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: LIVE CALL QUOTE SCORECARD -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="navy-grain text-[#F2F1EC] rounded-md border-2 border-[#F4C542] p-5 shadow-md">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-serif-editorial text-xs font-bold text-[#F4C542] uppercase tracking-wider">Live Call Quote</span>
+                  <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-[#F4C542] text-[#1A1D24]">${q.months}-Month Term</span>
+                </div>
+                <div class="mt-3 grid grid-cols-2 gap-3 pb-4 border-b border-[#F2F1EC]/20">
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-[#CBD1E6]">Monthly Rate</div>
+                    <div class="font-display text-4xl text-[#F4C542]">$${q.netMonthly.toLocaleString()}</div>
+                    ${q.discountPct > 0 ? `<div class="text-[11px] text-[#CBD1E6] line-through">$${q.grossMonthly.toLocaleString()}/mo list</div>` : '<div class="text-[11px] text-[#CBD1E6]">List rate</div>'}
+                  </div>
+                  <div>
+                    <div class="text-[11px] uppercase tracking-wider text-[#CBD1E6]">Total Deal Value</div>
+                    <div class="font-display text-4xl text-[#F2F1EC]">$${q.netTotal.toLocaleString()}</div>
+                    ${q.savings > 0 ? `<div class="text-[11px] text-[#86EFAC] font-semibold">Saves $${q.savings.toLocaleString()} (${q.discountPct}%)</div>` : `<div class="text-[11px] text-[#CBD1E6]">$${q.effectivePerEp}/ep effective</div>`}
+                  </div>
+                </div>
+
+                <div class="py-3 space-y-1.5 text-xs border-b border-[#F2F1EC]/20">
+                  <div class="flex justify-between"><span class="text-[#CBD1E6]">Podcast Audio (${q.eps} eps/mo):</span><span class="font-mono font-bold">$${q.podcastMonthly.toLocaleString()}/mo</span></div>
+                  <div class="flex justify-between"><span class="text-[#CBD1E6]">Newsletter (8 emails/mo):</span><span class="font-mono font-bold">$${q.newsletterMonthly.toLocaleString()}/mo</span></div>
+                  ${q.socialMonthly > 0 ? `<div class="flex justify-between"><span class="text-[#CBD1E6]">Social Shoutout Add-On:</span><span class="font-mono font-bold">$${q.socialMonthly.toLocaleString()}/mo</span></div>` : ''}
+                  <div class="flex justify-between"><span class="text-[#CBD1E6]">Effective Cost / Episode:</span><span class="font-mono font-bold text-[#F4C542]">$${q.effectivePerEp}</span></div>
+                </div>
+
+                <div class="py-3">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-[#F4C542] mb-1.5">Included Deliverables</div>
+                  <ul class="space-y-1 text-xs text-[#F2F1EC]/90">
+                    ${q.deliverables.length ? q.deliverables.map(d => `<li class="flex items-start gap-1.5"><span class="text-[#F4C542]">✓</span><span>${esc(d)}</span></li>`).join('') : '<li class="italic text-[#CBD1E6]">Select at least one package above</li>'}
+                  </ul>
+                </div>
+
+                <div class="pt-3 border-t border-[#F2F1EC]/20 space-y-2.5">
+                  <button onclick="copyRateProposal()" class="w-full py-2.5 text-xs font-bold uppercase tracking-wider rounded bg-[#F4C542] text-[#1A1D24] hover:bg-[#e5b52f] transition">
+                    Copy Proposal Text for Email / Call
+                  </button>
+                  <div class="flex gap-2">
+                    <select onchange="rateCalc.targetSponsorId=this.value" class="flex-1 px-2.5 py-1.5 rounded text-xs text-[#1A1D24] bg-white">
+                      <option value="">Attach quote to sponsor lead...</option>
+                      ${state.sponsors.map(s => `<option value="${s.id}" ${rateCalc.targetSponsorId===s.id?'selected':''}>${esc(s.company)}</option>`).join('')}
+                    </select>
+                    <button onclick="attachQuoteToSponsor()" class="px-3 py-1.5 text-xs font-bold uppercase rounded border border-[#F2F1EC]/50 text-[#F2F1EC] hover:bg-[#F2F1EC]/10 whitespace-nowrap">
+                      Save to Lead
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KEY TALKING POINTS FOR CALLS -->
+              <div class="card-chalk p-4 text-xs space-y-1.5">
+                <div class="font-display text-base uppercase text-[#2B3568]">CALL TALKING POINTS (FROM RATE CARD)</div>
+                <div>• <strong>Evergreen Baked-In Ads:</strong> Edited directly into the episode forever (2k–3k+ lifetime downloads per episode).</div>
+                <div>• <strong>Host-Read by Jeffrey Lambert:</strong> Personalized read aligned with baseball history fans (30–60 yr old dedicated audience).</div>
+                <div>• <strong>Low Clutter:</strong> Maximum of 3 total sponsors per episode.</div>
+                <div>• <strong>High-Intent Newsletter:</strong> 200–300 weekly opens with a <strong>54% average clickthrough rate</strong>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function ratePkgBtn(key, title, price, sub) {
+      const active = rateCalc.podcastPkg === key;
+      return `
+        <button onclick="rateCalc.podcastPkg='${key}'; render()" class="p-3 rounded border text-left transition ${active ? 'border-[#2B3568] bg-[#E5E9F6]/50 ring-1 ring-[#2B3568]' : 'border-[#D6D3C9] bg-white hover:border-[#2B3568]'}">
+          <div class="font-bold text-xs text-[#1A1D24]">${esc(title)}</div>
+          <div class="font-display text-lg text-[#2B3568] mt-0.5">${esc(price)}</div>
+          <div class="text-[10px] text-[#6B7080]">${esc(sub)}</div>
+        </button>
+      `;
+    }
+
+    function copyRateProposal() {
+      const q = calcRateCard();
+      const lines = [
+        `ROUNDERS PODCAST — SPONSORSHIP PROPOSAL`,
+        `Host: Jeffrey Lambert | rounderspodcast@gmail.com | rounders.substack.com`,
+        ``,
+        `Package: ${q.podcastLabel}${q.newsletterMonthly ? ' + Newsletter Banner' : ''}${q.socialMonthly ? ' + Social Shoutout' : ''}`,
+        `Term: ${q.months} Month(s) | Monthly Rate: $${q.netMonthly.toLocaleString()}/mo | Total: $${q.netTotal.toLocaleString()}${q.discountPct ? ` (${q.discountPct}% multi-month discount applied)` : ''}`,
+        ``,
+        `Included Deliverables:`,
+        ...q.deliverables.map(d => `- ${d}`),
+        ``,
+        `Show Reach & Terms:`,
+        `- Baked-in, host-read ads (permanent in episode; 1k+ 30-day downloads, 2k–3k+ over time)`,
+        `- Maximum 3 sponsors per episode`,
+        `- Newsletter averages 200–300 weekly opens with a 54% CTR`
+      ];
+      navigator.clipboard.writeText(lines.join('\n'))
+        .then(() => showToast('Proposal summary copied to clipboard!'))
+        .catch(() => alert(lines.join('\n')));
+    }
+
+    function attachQuoteToSponsor() {
+      if (!rateCalc.targetSponsorId) return showToast('Select a sponsor lead first');
+      const sp = state.sponsors.find(s => s.id === rateCalc.targetSponsorId);
+      if (!sp) return;
+      const q = calcRateCard();
+      sp.value = `$${q.netMonthly}/mo ($${q.netTotal} / ${q.months}mo)`;
+      if (sp.stage === 'Prospect') sp.stage = 'Negotiating';
+      sp.notes = `${q.podcastLabel}${q.newsletterMonthly ? ' + Newsletter' : ''} (${q.discountPct}% off). ${sp.notes || ''}`.trim();
+      saveState();
+      showToast(`Saved $${q.netTotal.toLocaleString()} quote to ${sp.company}!`);
+    }
+
+    /* ==================== 5. GUEST PIPELINE ==================== */
+    function renderGuests() {
+      const signed = state.guests.filter(g => g.releaseSigned).length;
+      return `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-serif-editorial text-xs font-bold text-[#C83E37]">Authors, Historians &amp; Interviews</p>
+              <h2 class="font-display text-3xl uppercase text-[#1A1D24]">GUEST PIPELINE &amp; RELEASE FORMS</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1.5 text-xs font-bold rounded bg-[#FFFFFF] border border-[#D6D3C9] text-[#1A1D24]">
+                Releases Signed: <span class="text-[#175B34]">${signed}/${state.guests.length}</span>
+              </span>
+              <button onclick="openGuestModal()" class="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded bg-[#F4C542] text-[#1A1D24] hover:bg-[#e5b52f]">
+                + Add Guest
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${state.guests.map(g => `
+              <div class="card-vintage p-4 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-2 mb-1.5">
+                    <div>
+                      <h4 class="font-display text-2xl uppercase text-[#1A1D24]">${esc(g.name)}</h4>
+                      <div class="text-xs font-medium text-[#2B3568]">${esc(g.role)}</div>
+                    </div>
+                    <span class="px-2 py-0.5 text-[11px] font-bold rounded border ${statusBadgeStyle(g.stage)}">${esc(g.stage)}</span>
+                  </div>
+                  <p class="text-xs font-semibold text-[#1A1D24] mt-2">${esc(g.topic)}</p>
+                  <div class="flex items-center gap-3 text-[11px] text-[#6B7080] mt-2">
+                    <span>Ep: <strong class="text-[#1A1D24]">${esc(g.episodeRef || 'TBD')}</strong></span>
+                    <span>Date: <strong class="text-[#1A1D24]">${esc(g.interviewDate || 'Unscheduled')}</strong></span>
+                  </div>
+                  ${g.notes ? `<p class="text-xs text-[#6B7080] mt-2 bg-[#FAF9F5] p-2 rounded border border-[#E5E2D8]">${esc(g.notes)}</p>` : ''}
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-[#E5E2D8] space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+                      <input type="checkbox" ${g.releaseSigned ? 'checked' : ''} onchange="toggleGuestRelease('${g.id}', this.checked)" class="w-4 h-4 accent-[#2B3568]" />
+                      <span class="${g.releaseSigned ? 'text-[#175B34]' : 'text-[#C83E37]'}">${g.releaseSigned ? 'Release Form Signed ✓' : 'Release Form Pending'}</span>
+                    </label>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <select onchange="updateGuestStage('${g.id}', this.value)" class="px-2 py-1 text-[11px] font-bold rounded border border-[#D6D3C9] bg-white">
+                      ${GUEST_STAGES.map(st => `<option value="${esc(st)}" ${g.stage===st?'selected':''}>${esc(st)}</option>`).join('')}
+                    </select>
+                    <div>
+                      <button onclick="openGuestModal('${g.id}')" class="text-xs font-bold text-[#2B3568] hover:underline mr-2">Edit</button>
+                      <button onclick="deleteGuest('${g.id}')" class="text-xs text-[#C83E37] hover:underline">Del</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== 6. SOCIAL & ANALYTICS ==================== */
+    function renderSocial() {
+      const totalFollowers = state.social.channels.reduce((a, c) => a + Number(c.followers || 0), 0);
+      const totalGoal = state.social.channels.reduce((a, c) => a + Number(c.goal || 0), 0);
+      const totalReach = state.social.channels.reduce((a, c) => a + Number(c.monthlyReach || 0), 0);
+      const maxReach = Math.max(...state.social.channels.map(c => Number(c.monthlyReach || 0)), 1);
+      const history = state.social.history || [];
+
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-serif-editorial text-xs font-bold text-[#C83E37]">Audience &amp; Publishing Cadence</p>
+              <h2 class="font-display text-3xl uppercase text-[#1A1D24]">SOCIAL GROWTH &amp; ANALYTICS SCORECARD</h2>
+              <p class="text-xs text-[#6B7080] mt-0.5">Weekly automated YouTube + Substack RSS pull paired with quick 30-second manual check-ins.</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button onclick="pullLiveSocialStats()" class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider rounded bg-[#2B3568] text-[#F2F1EC] hover:bg-[#1f274d]">
+                ↻ Pull Live Stats
+              </button>
+              <button onclick="openSnapshotModal()" class="px-3.5 py-2 text-xs font-bold uppercase tracking-wider rounded bg-[#F4C542] text-[#1A1D24] hover:bg-[#e5b52f]">
+                + Log Weekly Snapshot
+              </button>
+              <label class="px-3 py-2 text-xs font-bold uppercase tracking-wider rounded border border-[#2B3568] text-[#2B3568] bg-white hover:bg-[#F2F1EC] cursor-pointer">
+                Import JSON
+                <input type="file" accept="application/json" onchange="importWeeklySnapshot(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- AUTOMATION & SUMMARY STRIP -->
+          <div class="card-chalk p-4 border-l-4 border-l-[#2B3568] flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs text-[#4B5060] space-y-0.5">
+              <div class="font-bold text-[#2B3568] uppercase tracking-wide">Live Connected: YouTube (@RoundersPodcast) + TikTok (@rounderspodcast) + Substack RSS</div>
+              <div>Deployed app auto-pulls every Monday 8:00 AM PT via <code class="px-1 py-0.5 bg-[#E5E2D8] rounded text-[11px]">/api/analytics</code>. Add <code class="px-1 py-0.5 bg-[#E5E2D8] rounded text-[11px]">META_ACCESS_TOKEN</code> in Vercel for IG/FB auto-pull.</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-white border border-[#D6D3C9] rounded px-3 py-1.5 text-right">
+                <div class="text-[10px] uppercase font-bold text-[#6B7080]">Total Audience</div>
+                <div class="font-display text-xl text-[#2B3568]">${totalFollowers.toLocaleString()} <span class="text-[11px] font-sans font-normal text-[#6B7080]">/ ${totalGoal.toLocaleString()}</span></div>
+              </div>
+              <div class="bg-white border border-[#D6D3C9] rounded px-3 py-1.5 text-right">
+                <div class="text-[10px] uppercase font-bold text-[#6B7080]">Monthly Reach</div>
+                <div class="font-display text-xl text-[#C83E37]">${totalReach.toLocaleString()}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHANNEL CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            ${state.social.channels.map(ch => {
+              const pct = Math.min(100, Math.round((ch.followers / Math.max(ch.goal, 1)) * 100));
+              return `
+                <div class="card-vintage p-4 flex flex-col justify-between border-t-4" style="border-top-color:${ch.color}">
+                  <div>
+                    <div class="flex items-center justify-between">
+                      <span class="font-display text-xl uppercase text-[#1A1D24]">${esc(ch.name)}</span>
+                      <button onclick="openChannelModal('${ch.id}')" class="text-[11px] font-bold text-[#2B3568] hover:underline">Update</button>
+                    </div>
+                    <div class="text-[11px] text-[#6B7080] truncate mb-3">${esc(ch.handle)}</div>
+                    <div class="font-display text-3xl text-[#1A1D24]">${Number(ch.followers).toLocaleString()}</div>
+                    <div class="text-[11px] text-[#6B7080] mt-0.5">Goal: ${Number(ch.goal).toLocaleString()} (${pct}%)</div>
+                    <div class="w-full h-2 bg-[#E5E2D8] rounded-full mt-2 overflow-hidden">
+                      <div class="h-full" style="width:${pct}%; background:${ch.color}"></div>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-[#E5E2D8] text-[11px] space-y-1">
+                    <div class="flex justify-between"><span class="text-[#6B7080]">Monthly Reach:</span><strong class="text-[#1A1D24]">${Number(ch.monthlyReach).toLocaleString()}</strong></div>
+                    <div class="text-[#6B7080] truncate">Target: <span class="text-[#1A1D24]">${esc(ch.weeklyTarget)}</span></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- WEEK-OVER-WEEK SNAPSHOT HISTORY -->
+          <div class="card-vintage overflow-hidden">
+            <div class="p-4 border-b border-[#E5E2D8] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-serif-editorial text-xs font-bold text-[#6B7080]">Historical Log</p>
+                <h3 class="font-display text-xl uppercase text-[#1A1D24]">WEEK-OVER-WEEK GROWTH HISTORY (${history.length})</h3>
+              </div>
+              <button onclick="openSnapshotModal()" class="text-xs font-bold text-[#2B3568] hover:underline">+ Record This Week →</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[700px]">
+                <thead>
+                  <tr class="bg-[#2B3568] text-[#F2F1EC] text-[11px] uppercase tracking-wider">
+                    <th class="py-2 px-3">Week Of</th>
+                    <th class="py-2 px-3">YouTube</th>
+                    <th class="py-2 px-3">TikTok</th>
+                    <th class="py-2 px-3">Instagram</th>
+                    <th class="py-2 px-3">Facebook</th>
+                    <th class="py-2 px-3">Substack</th>
+                    <th class="py-2 px-3">Total Audience</th>
+                    <th class="py-2 px-3">Source</th>
+                    <th class="py-2 px-3 text-right">Del</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E5E2D8] text-xs">
+                  ${history.map((row, idx) => {
+                    const tot = Number(row.youtube||0) + Number(row.tiktok||0) + Number(row.instagram||0) + Number(row.facebook||0) + Number(row.substack||0);
+                    const prev = idx > 0 ? history[idx - 1] : null;
+                    const prevTot = prev ? (Number(prev.youtube||0) + Number(prev.tiktok||0) + Number(prev.instagram||0) + Number(prev.facebook||0) + Number(prev.substack||0)) : null;
+                    const delta = prevTot !== null ? tot - prevTot : null;
+                    return `
+                      <tr class="hover:bg-[#FAF9F5]">
+                        <td class="py-2.5 px-3 font-mono font-bold text-[#2B3568]">${esc(row.date)}</td>
+                        <td class="py-2.5 px-3 font-mono">${Number(row.youtube||0).toLocaleString()}</td>
+                        <td class="py-2.5 px-3 font-mono">${Number(row.tiktok||0).toLocaleString()}</td>
+                        <td class="py-2.5 px-3 font-mono">${Number(row.instagram||0).toLocaleString()}</td>
+                        <td class="py-2.5 px-3 font-mono">${Number(row.facebook||0).toLocaleString()}</td>
+                        <td class="py-2.5 px-3 font-mono">${Number(row.substack||0).toLocaleString()}</td>
+                        <td class="py-2.5 px-3 font-mono font-bold text-[#1A1D24]">
+                          ${tot.toLocaleString()}
+                          ${delta !== null ? `<span class="ml-1 text-[11px] ${delta >= 0 ? 'text-[#175B34]' : 'text-[#C83E37]'}">(${delta >= 0 ? '+' : ''}${delta.toLocaleString()})</span>` : ''}
+                        </td>
+                        <td class="py-2.5 px-3 text-[11px] text-[#6B7080]">${esc(row.source || 'Manual')}</td>
+                        <td class="py-2.5 px-3 text-right">
+                          <button onclick="deleteSnapshot(${idx})" class="text-[#C83E37] hover:underline">✕</button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- MONTHLY REACH CHART -->
+            <div class="card-vintage p-5">
+              <p class="font-serif-editorial text-xs font-bold text-[#6B7080]">Channel Distribution</p>
+              <h3 class="font-display text-xl uppercase text-[#1A1D24] mb-4">MONTHLY REACH BY PLATFORM</h3>
+              <div class="space-y-3">
+                ${state.social.channels.map(ch => {
+                  const w = Math.max(4, Math.round((ch.monthlyReach / maxReach) * 100));
+                  return `
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="font-bold text-[#1A1D24]">${esc(ch.name)} <span class="font-normal text-[#6B7080]">(${esc(ch.handle)})</span></span>
+                        <span class="font-mono font-bold text-[#2B3568]">${Number(ch.monthlyReach).toLocaleString()}</span>
+                      </div>
+                      <div class="w-full h-4 bg-[#F2F1EC] rounded overflow-hidden border border-[#E5E2D8]">
+                        <div class="h-full transition-all duration-300" style="width:${w}%; background:${ch.color}"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- WEEKLY PUBLISHING CADENCE -->
+            <div class="card-vintage p-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <p class="font-serif-editorial text-xs font-bold text-[#6B7080]">Execution Rhythm</p>
+                  <h3 class="font-display text-xl uppercase text-[#1A1D24]">WEEKLY PUBLISHING CHECKLIST</h3>
+                </div>
+                <button onclick="resetCadence()" class="text-xs font-bold text-[#C83E37] hover:underline">Reset Week</button>
+              </div>
+              <div class="space-y-2.5">
+                ${state.social.cadence.map(item => `
+                  <label class="flex items-start gap-3 p-2.5 rounded border cursor-pointer transition ${item.done ? 'bg-[#E3F1E8]/60 border-[#B6DEC5]' : 'bg-[#FAF9F5] border-[#E5E2D8] hover:border-[#2B3568]'}">
+                    <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCadence('${item.id}', this.checked)" class="w-4 h-4 mt-0.5 accent-[#2B3568]" />
+                    <div class="text-xs">
+                      <span class="font-bold uppercase text-[#2B3568] mr-1.5">${esc(item.day)}:</span>
+                      <span class="${item.done ? 'line-through text-[#6B7080]' : 'text-[#1A1D24]'}">${esc(item.task)}</span>
+                    </div>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openSnapshotModal() {
+      const ch = id => (state.social.channels.find(c => c.id === id) || {}).followers || 0;
+      const today = new Date().toISOString().slice(0, 10);
+      openModal(`
+        <form onsubmit="saveSnapshotForm(event)" class="p-5 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-[#E5E2D8]">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">LOG WEEKLY ANALYTICS SNAPSHOT</h3>
+            <button type="button" onclick="closeModal()" class="text-sm font-bold text-[#6B7080]">✕</button>
+          </div>
+          <p class="text-xs text-[#6B7080]">Updates all 5 channel cards and appends a timestamped row to your Week-over-Week Growth History.</p>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Snapshot Date</label><input type="date" name="date" required value="${today}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">YouTube Subs</label><input type="number" name="youtube" value="${ch('ch-yt')}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">TikTok Followers</label><input type="number" name="tiktok" value="${ch('ch-tt')}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Instagram Followers</label><input type="number" name="instagram" value="${ch('ch-ig')}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Facebook Page</label><input type="number" name="facebook" value="${ch('ch-fb')}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Substack Subs</label><input type="number" name="substack" value="${ch('ch-sub')}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E2D8]">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs font-bold rounded border border-[#D6D3C9]">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-bold uppercase rounded bg-[#2B3568] text-[#F2F1EC]">Save Weekly Snapshot</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveSnapshotForm(e) {
+      e.preventDefault();
+      const obj = Object.fromEntries(new FormData(e.target).entries());
+      const entry = {
+        date: obj.date,
+        youtube: Number(obj.youtube || 0),
+        tiktok: Number(obj.tiktok || 0),
+        instagram: Number(obj.instagram || 0),
+        facebook: Number(obj.facebook || 0),
+        substack: Number(obj.substack || 0),
+        source: 'Manual / Weekly Check-In'
+      };
+      const map = { 'ch-yt': entry.youtube, 'ch-tt': entry.tiktok, 'ch-ig': entry.instagram, 'ch-fb': entry.facebook, 'ch-sub': entry.substack };
+      state.social.channels.forEach(c => { if (map[c.id] !== undefined) c.followers = map[c.id]; });
+      state.social.history = state.social.history || [];
+      const existing = state.social.history.findIndex(h => h.date === entry.date);
+      if (existing > -1) state.social.history[existing] = entry;
+      else state.social.history.push(entry);
+      state.social.history.sort((a, b) => a.date.localeCompare(b.date));
+      saveState(); closeModal(); render(); showToast(`Logged weekly snapshot for ${entry.date}`);
+    }
+
+    function deleteSnapshot(idx) {
+      if (!confirm('Remove this snapshot row?')) return;
+      state.social.history.splice(idx, 1);
+      saveState(); render(); showToast('Snapshot removed');
+    }
+
+    function importWeeklySnapshot(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const snaps = Array.isArray(parsed.snapshots) ? parsed.snapshots : [parsed];
+          const latest = snaps[snaps.length - 1];
+          if (!latest || !latest.date) throw new Error('Unrecognized snapshot JSON');
+          const ytSubs = latest.youtube && latest.youtube.status === 'ok' ? Number(latest.youtube.subscribers) : null;
+          const ch = id => (state.social.channels.find(c => c.id === id) || {}).followers || 0;
+          const entry = {
+            date: latest.date,
+            youtube: ytSubs !== null ? ytSubs : ch('ch-yt'),
+            tiktok: (latest.manual && latest.manual.tiktokFollowers) || ch('ch-tt'),
+            instagram: (latest.manual && latest.manual.instagramFollowers) || ch('ch-ig'),
+            facebook: (latest.manual && latest.manual.facebookFollowers) || ch('ch-fb'),
+            substack: (latest.manual && latest.manual.substackSubscribers) || ch('ch-sub'),
+            source: ytSubs !== null ? 'Auto YouTube API' : 'Imported JSON'
+          };
+          if (ytSubs !== null) {
+            const ytCh = state.social.channels.find(c => c.id === 'ch-yt');
+            if (ytCh) ytCh.followers = ytSubs;
+          }
+          state.social.history = state.social.history || [];
+          const existing = state.social.history.findIndex(h => h.date === entry.date);
+          if (existing > -1) state.social.history[existing] = entry;
+          else state.social.history.push(entry);
+          saveState(); render(); showToast(`Imported weekly pull (${entry.date})`);
+        } catch (err) {
+          alert('Could not import snapshot JSON: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function pullLiveSocialStats() {
+      showToast('Pulling live YouTube, TikTok & Substack stats...');
+      try {
+        const res = await fetch('/api/analytics');
+        if (!res.ok) throw new Error('API unavailable (deploy app or run npm start)');
+        const data = await res.json();
+        const yt = state.social.channels.find(c => c.id === 'ch-yt');
+        const tt = state.social.channels.find(c => c.id === 'ch-tt');
+        const ig = state.social.channels.find(c => c.id === 'ch-ig');
+        const fb = state.social.channels.find(c => c.id === 'ch-fb');
+        const sub = state.social.channels.find(c => c.id === 'ch-sub');
+
+        if (yt && data.youtube?.status === 'ok' && data.youtube.subscribers !== null) {
+          yt.followers = data.youtube.subscribers;
+          if (data.youtube.totalViews) yt.monthlyReach = data.youtube.totalViews;
+        }
+        if (tt && data.tiktok?.status === 'ok' && data.tiktok.followers !== null) {
+          tt.followers = data.tiktok.followers;
+          if (data.tiktok.likes) tt.monthlyReach = data.tiktok.likes;
+        }
+        if (ig && data.instagram?.status === 'ok' && data.instagram.followers !== null) {
+          ig.followers = data.instagram.followers;
+        }
+        if (fb && data.facebook?.status === 'ok' && data.facebook.followers !== null) {
+          fb.followers = data.facebook.followers;
+        }
+
+        const entry = {
+          date: data.date || new Date().toISOString().slice(0, 10),
+          youtube: yt ? yt.followers : 0,
+          tiktok: tt ? tt.followers : 0,
+          instagram: ig ? ig.followers : 0,
+          facebook: fb ? fb.followers : 0,
+          substack: sub ? sub.followers : 0,
+          source: 'Live API Pull'
+        };
+        state.social.history = state.social.history || [];
+        const existing = state.social.history.findIndex(h => h.date === entry.date);
+        if (existing > -1) state.social.history[existing] = entry;
+        else state.social.history.push(entry);
+
+        saveState();
+        render();
+        showToast(`Live stats updated: YT ${entry.youtube}, TikTok ${entry.tiktok}`);
+      } catch (err) {
+        showToast('Live API pull runs on the deployed app (npm start / Vercel). Current view already has today\'s live YT & TikTok data!');
+      }
+    }
+
+    async function syncPullFromSheet() {
+      showToast('Connecting to Google Sheets...');
+      try {
+        const res = await fetch('/api/sheets');
+        if (!res.ok) throw new Error('Run deployed app for live Sheets sync');
+        const data = await res.json();
+        if (!data.configured) {
+          showToast('Sheets sync not connected yet — add GOOGLE_APPS_SCRIPT_URL in Netlify');
+          return;
+        }
+        if (Array.isArray(data.episodes) && data.episodes.length) state.episodes = data.episodes;
+        if (Array.isArray(data.revivals) && data.revivals.length) state.revivals = data.revivals;
+        if (Array.isArray(data.clips) && data.clips.length) state.clips = data.clips;
+        saveState();
+        render();
+        showToast(`Pulled live data from Google Sheet (${data.episodes?.length || 0} episodes)!`);
+      } catch (err) {
+        showToast('Live Google Sheets sync runs on the deployed app (npm start / Vercel).');
+      }
+    }
+
+    async function syncPushToSheet() {
+      showToast('Pushing changes to Google Sheets...');
+      try {
+        const res = await fetch('/api/sheets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            episodes: state.episodes,
+            revivals: state.revivals,
+            clips: state.clips
+          })
+        });
+        if (!res.ok) throw new Error('Run deployed app for live Sheets sync');
+        const data = await res.json();
+        if (!data.configured) {
+          showToast('Sheets sync not connected yet — add GOOGLE_APPS_SCRIPT_URL in Netlify');
+          return;
+        }
+        showToast(`Synced ${data.updatedCells || 0} cells to Google Sheets!`);
+      } catch (err) {
+        showToast('Live Google Sheets sync runs on the deployed app (npm start / Vercel).');
+      }
+    }
+
+    /* ==================== STATE MUTATIONS ==================== */
+    function updateEpisodeStatus(id, status) {
+      const ep = state.episodes.find(e => e.id === id);
+      if (ep) { ep.status = status; saveState(); render(); showToast(`Updated "${ep.epNum}" → ${status}`); }
+    }
+    function deleteEpisode(id) {
+      if (!confirm('Delete this episode from the calendar?')) return;
+      state.episodes = state.episodes.filter(e => e.id !== id);
+      saveState(); render(); showToast('Episode removed');
+    }
+    function promoteIdea(id) {
+      const idx = state.audienceIdeas.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const idea = state.audienceIdeas[idx];
+      state.episodes.unshift({
+        id: 'ep-' + Date.now(),
+        epNum: 'Idea',
+        targetDate: '',
+        series: 'Narrative Deep-Dive',
+        title: idea.topic,
+        hook: idea.notes || `Listener idea from ${idea.ideaFrom} (${idea.platform})`,
+        status: 'Pitched',
+        slug: idea.topic.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40),
+        youtubeUrl: '',
+        substackUrl: '',
+        notes: `Submitted by ${idea.ideaFrom} via ${idea.platform}`
+      });
+      state.audienceIdeas.splice(idx, 1);
+      editorialView = 'table';
+      saveState(); render(); showToast(`Promoted "${idea.topic}" to Editorial Calendar!`);
+    }
+    function deleteIdea(id) {
+      state.audienceIdeas = state.audienceIdeas.filter(i => i.id !== id);
+      saveState(); render(); showToast('Idea removed');
+    }
+    function updateRevivalField(id, field, val) {
+      const r = state.revivals.find(x => x.id === id);
+      if (r) { r[field] = val; saveState(); render(); showToast('Revival tracker updated'); }
+    }
+    function updateClipStatus(id, status) {
+      const c = state.clips.find(x => x.id === id);
+      if (c) { c.status = status; saveState(); render(); showToast(`Clip marked "${status}"`); }
+    }
+    function deleteClip(id) {
+      if (!confirm('Remove this clip from the queue?')) return;
+      state.clips = state.clips.filter(x => x.id !== id);
+      saveState(); render(); showToast('Clip removed');
+    }
+    function updateSponsorStage(id, stage) {
+      const s = state.sponsors.find(x => x.id === id);
+      if (s) { s.stage = stage; saveState(); render(); showToast(`${s.company} → ${stage}`); }
+    }
+    function deleteSponsor(id) {
+      if (!confirm('Delete this sponsor lead?')) return;
+      state.sponsors = state.sponsors.filter(x => x.id !== id);
+      saveState(); render(); showToast('Sponsor removed');
+    }
+    function toggleGuestRelease(id, checked) {
+      const g = state.guests.find(x => x.id === id);
+      if (g) { g.releaseSigned = checked; saveState(); render(); showToast(`${g.name}: Release ${checked ? 'Signed' : 'Pending'}`); }
+    }
+    function updateGuestStage(id, stage) {
+      const g = state.guests.find(x => x.id === id);
+      if (g) { g.stage = stage; saveState(); render(); showToast(`${g.name} → ${stage}`); }
+    }
+    function deleteGuest(id) {
+      if (!confirm('Remove this guest?')) return;
+      state.guests = state.guests.filter(x => x.id !== id);
+      saveState(); render(); showToast('Guest removed');
+    }
+    function toggleCadence(id, checked) {
+      const item = state.social.cadence.find(c => c.id === id);
+      if (item) { item.done = checked; saveState(); render(); }
+    }
+    function resetCadence() {
+      state.social.cadence.forEach(c => c.done = false);
+      saveState(); render(); showToast('Weekly checklist reset');
+    }
+
+    /* ==================== MODALS ==================== */
+    function openModal(html) {
+      document.getElementById('modal-box').innerHTML = html;
+      const bg = document.getElementById('modal-backdrop');
+      bg.classList.remove('hidden');
+      bg.classList.add('flex');
+    }
+    function closeModal() {
+      const bg = document.getElementById('modal-backdrop');
+      bg.classList.add('hidden');
+      bg.classList.remove('flex');
+    }
+
+    function openQuickAdd() {
+      openModal(`
+        <div class="p-5">
+          <div class="flex items-center justify-between pb-3 border-b border-[#E5E2D8]">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">QUICK ADD TO ROUNDERS HQ</h3>
+            <button onclick="closeModal()" class="text-sm font-bold text-[#6B7080]">✕</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <button onclick="openEpisodeModal()" class="p-3.5 text-left card-chalk hover:border-[#2B3568] transition">
+              <div class="font-display text-lg uppercase text-[#2B3568]">+ New Episode</div>
+              <div class="text-xs text-[#6B7080]">Add to Editorial Calendar</div>
+            </button>
+            <button onclick="openClipModal()" class="p-3.5 text-left card-chalk hover:border-[#2B3568] transition">
+              <div class="font-display text-lg uppercase text-[#C83E37]">+ Short-Form Clip</div>
+              <div class="text-xs text-[#6B7080]">Add to OpusClip Approval Queue</div>
+            </button>
+            <button onclick="openSponsorModal()" class="p-3.5 text-left card-chalk hover:border-[#2B3568] transition">
+              <div class="font-display text-lg uppercase text-[#1A1D24]">+ Sponsor Lead</div>
+              <div class="text-xs text-[#6B7080]">Add to Sponsor Outreach</div>
+            </button>
+            <button onclick="openGuestModal()" class="p-3.5 text-left card-chalk hover:border-[#2B3568] transition">
+              <div class="font-display text-lg uppercase text-[#1A1D24]">+ Podcast Guest</div>
+              <div class="text-xs text-[#6B7080]">Add to Guest Pipeline</div>
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    function openEpisodeModal(id) {
+      const ep = id ? state.episodes.find(e => e.id === id) : { id: '', epNum: '', targetDate: '', series: 'Foul Play Files', title: '', hook: '', status: 'Pitched', slug: '', youtubeUrl: '', substackUrl: '', notes: '' };
+      openModal(`
+        <form onsubmit="saveEpisodeForm(event, '${ep.id}')" class="p-5 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-[#E5E2D8]">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">${id ? 'EDIT EPISODE' : 'NEW EPISODE'}</h3>
+            <button type="button" onclick="closeModal()" class="text-sm font-bold text-[#6B7080]">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Ep #</label><input name="epNum" required value="${esc(ep.epNum)}" placeholder="Relaunch 09" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Target Date</label><input type="date" name="targetDate" value="${esc(ep.targetDate)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Series</label><select name="series" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded bg-white">${SERIES_LIST.map(s=>`<option ${ep.series===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Status</label><select name="status" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded bg-white">${EPISODE_STAGES.map(s=>`<option ${ep.status===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Working Title</label><input name="title" required value="${esc(ep.title)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Hook / Story Angle</label><textarea name="hook" rows="2" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded">${esc(ep.hook)}</textarea></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">YouTube URL</label><input name="youtubeUrl" value="${esc(ep.youtubeUrl)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Substack URL</label><input name="substackUrl" value="${esc(ep.substackUrl)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Notes</label><input name="notes" value="${esc(ep.notes)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E2D8]">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs font-bold rounded border border-[#D6D3C9]">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-bold uppercase rounded bg-[#2B3568] text-[#F2F1EC]">Save Episode</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveEpisodeForm(e, id) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const obj = Object.fromEntries(fd.entries());
+      if (id) {
+        const idx = state.episodes.findIndex(x => x.id === id);
+        if (idx > -1) state.episodes[idx] = { ...state.episodes[idx], ...obj };
+      } else {
+        state.episodes.unshift({ id: 'ep-' + Date.now(), slug: obj.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40), ...obj });
+      }
+      saveState(); closeModal(); render(); showToast(id ? 'Episode updated' : 'Episode added');
+    }
+
+    function openIdeaModal() {
+      openModal(`
+        <form onsubmit="saveIdeaForm(event)" class="p-5 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-[#E5E2D8]">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">ADD AUDIENCE IDEA</h3>
+            <button type="button" onclick="closeModal()" class="text-sm font-bold text-[#6B7080]">✕</button>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Topic</label><input name="topic" required class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Idea From</label><input name="ideaFrom" required class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Platform</label><input name="platform" value="Substack Chat" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Notes</label><textarea name="notes" rows="2" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded"></textarea></div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E2D8]">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs font-bold rounded border border-[#D6D3C9]">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-bold uppercase rounded bg-[#2B3568] text-[#F2F1EC]">Add Idea</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveIdeaForm(e) {
+      e.preventDefault();
+      const obj = Object.fromEntries(new FormData(e.target).entries());
+      state.audienceIdeas.unshift({ id: 'idea-' + Date.now(), date: new Date().toISOString().slice(0,10), ...obj });
+      saveState(); closeModal(); render(); showToast('Audience idea saved');
+    }
+
+    function openClipModal(id) {
+      const c = id ? state.clips.find(x => x.id === id) : { id: '', sourceEpisode: state.revivals[0]?.title || '', clipTitle: '', durationSec: 58, viralityScore: 88, caption: '#BaseballHistory #RoundersPodcast #MLBHistory', targetSchedule: 'Tue/Thu/Sat 7:00 PM EST', status: 'Draft Ready' };
+      openModal(`
+        <form onsubmit="saveClipForm(event, '${c.id}')" class="p-5 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-[#E5E2D8]">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">${id ? 'EDIT CLIP' : 'ADD SHORT-FORM CLIP'}</h3>
+            <button type="button" onclick="closeModal()" class="text-sm font-bold text-[#6B7080]">✕</button>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Source Episode</label><input name="sourceEpisode" required value="${esc(c.sourceEpisode)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Clip Title / Hook</label><input name="clipTitle" required value="${esc(c.clipTitle)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          <div class="grid grid-cols-3 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Duration (sec)</label><input type="number" name="durationSec" value="${esc(c.durationSec)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Virality Score</label><input type="number" name="viralityScore" value="${esc(c.viralityScore)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Status</label><select name="status" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded bg-white">${CLIP_STAGES.map(s=>`<option ${c.status===s?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Target Schedule</label><input name="targetSchedule" value="${esc(c.targetSchedule)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Draft Caption &amp; Hashtags</label><textarea name="caption" rows="3" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded">${esc(c.caption)}</textarea></div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E2D8]">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs font-bold rounded border border-[#D6D3C9]">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-bold uppercase rounded bg-[#2B3568] text-[#F2F1EC]">Save Clip</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveClipForm(e, id) {
+      e.preventDefault();
+      const obj = Object.fromEntries(new FormData(e.target).entries());
+      obj.durationSec = Number(obj.durationSec || 0);
+      obj.viralityScore = Number(obj.viralityScore || 0);
+      if (obj.durationSec > 60 && obj.status === 'Approved') obj.status = 'Needs Trim (>60s)';
+      if (id) {
+        const idx = state.clips.findIndex(x => x.id === id);
+        if (idx > -1) state.clips[idx] = { ...state.clips[idx], ...obj };
+      } else {
+        state.clips.unshift({ id: 'clip-' + Date.now(), ...obj });
+      }
+      saveState(); closeModal(); render(); showToast('Clip queue updated');
+    }
+
+    function openSponsorModal(id) {
+      const s = id ? state.sponsors.find(x => x.id === id) : { id: '', company: '', url: '', contactName: '', email: '', phone: '', affiliate: 'TBD', stage: 'Prospect', value: '', notes: '' };
+      openModal(`
+        <form onsubmit="saveSponsorForm(event, '${s.id}')" class="p-5 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-[#E5E2D8]">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">${id ? 'EDIT SPONSOR' : 'ADD SPONSOR PROSPECT'}</h3>
+            <button type="button" onclick="closeModal()" class="text-sm font-bold text-[#6B7080]">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Company</label><input name="company" required value="${esc(s.company)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Website URL</label><input name="url" value="${esc(s.url)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Email / Contact Link</label><input name="email" value="${esc(s.email)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Phone</label><input name="phone" value="${esc(s.phone)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Affiliate?</label><select name="affiliate" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded bg-white"><option ${s.affiliate==='Yes'?'selected':''}>Yes</option><option ${s.affiliate==='No'?'selected':''}>No</option><option ${s.affiliate==='TBD'?'selected':''}>TBD</option></select></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Stage</label><select name="stage" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded bg-white">${SPONSOR_STAGES.map(st=>`<option ${s.stage===st?'selected':''}>${esc(st)}</option>`).join('')}</select></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Deal Value</label><input name="value" value="${esc(s.value)}" placeholder="$500/mo" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Notes</label><textarea name="notes" rows="2" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded">${esc(s.notes)}</textarea></div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E2D8]">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs font-bold rounded border border-[#D6D3C9]">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-bold uppercase rounded bg-[#2B3568] text-[#F2F1EC]">Save Sponsor</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveSponsorForm(e, id) {
+      e.preventDefault();
+      const obj = Object.fromEntries(new FormData(e.target).entries());
+      if (id) {
+        const idx = state.sponsors.findIndex(x => x.id === id);
+        if (idx > -1) state.sponsors[idx] = { ...state.sponsors[idx], ...obj };
+      } else {
+        state.sponsors.unshift({ id: 'sp-' + Date.now(), ...obj });
+      }
+      saveState(); closeModal(); render(); showToast('Sponsor saved');
+    }
+
+    function openGuestModal(id) {
+      const g = id ? state.guests.find(x => x.id === id) : { id: '', name: '', role: '', topic: '', stage: 'Lead', interviewDate: '', releaseSigned: false, episodeRef: '', notes: '' };
+      openModal(`
+        <form onsubmit="saveGuestForm(event, '${g.id}')" class="p-5 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-[#E5E2D8]">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">${id ? 'EDIT GUEST' : 'ADD GUEST'}</h3>
+            <button type="button" onclick="closeModal()" class="text-sm font-bold text-[#6B7080]">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Guest Name</label><input name="name" required value="${esc(g.name)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Role / Book / Affiliation</label><input name="role" value="${esc(g.role)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Interview Topic</label><input name="topic" required value="${esc(g.topic)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          <div class="grid grid-cols-3 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Stage</label><select name="stage" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded bg-white">${GUEST_STAGES.map(st=>`<option ${g.stage===st?'selected':''}>${esc(st)}</option>`).join('')}</select></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Interview Date</label><input type="date" name="interviewDate" value="${esc(g.interviewDate)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Episode Ref</label><input name="episodeRef" value="${esc(g.episodeRef)}" placeholder="Ep 117" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Notes</label><textarea name="notes" rows="2" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded">${esc(g.notes)}</textarea></div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E2D8]">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs font-bold rounded border border-[#D6D3C9]">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-bold uppercase rounded bg-[#2B3568] text-[#F2F1EC]">Save Guest</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveGuestForm(e, id) {
+      e.preventDefault();
+      const obj = Object.fromEntries(new FormData(e.target).entries());
+      if (id) {
+        const idx = state.guests.findIndex(x => x.id === id);
+        if (idx > -1) state.guests[idx] = { ...state.guests[idx], ...obj };
+      } else {
+        state.guests.unshift({ id: 'g-' + Date.now(), releaseSigned: false, ...obj });
+      }
+      saveState(); closeModal(); render(); showToast('Guest pipeline updated');
+    }
+
+    function openChannelModal(id) {
+      const ch = state.social.channels.find(c => c.id === id);
+      if (!ch) return;
+      openModal(`
+        <form onsubmit="saveChannelForm(event, '${ch.id}')" class="p-5 space-y-3">
+          <div class="flex items-center justify-between pb-2 border-b border-[#E5E2D8]">
+            <h3 class="font-display text-2xl uppercase text-[#2B3568]">UPDATE ${esc(ch.name)} METRICS</h3>
+            <button type="button" onclick="closeModal()" class="text-sm font-bold text-[#6B7080]">✕</button>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Followers / Subs</label><input type="number" name="followers" value="${esc(ch.followers)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Target Goal</label><input type="number" name="goal" value="${esc(ch.goal)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+            <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Monthly Reach</label><input type="number" name="monthlyReach" value="${esc(ch.monthlyReach)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          </div>
+          <div><label class="block text-[11px] font-bold uppercase text-[#6B7080] mb-1">Weekly Cadence Target</label><input name="weeklyTarget" value="${esc(ch.weeklyTarget)}" class="w-full px-2.5 py-1.5 border border-[#D6D3C9] rounded" /></div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-[#E5E2D8]">
+            <button type="button" onclick="closeModal()" class="px-3 py-1.5 text-xs font-bold rounded border border-[#D6D3C9]">Cancel</button>
+            <button type="submit" class="px-4 py-1.5 text-xs font-bold uppercase rounded bg-[#2B3568] text-[#F2F1EC]">Update Metrics</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveChannelForm(e, id) {
+      e.preventDefault();
+      const obj = Object.fromEntries(new FormData(e.target).entries());
+      const ch = state.social.channels.find(c => c.id === id);
+      if (ch) {
+        ch.followers = Number(obj.followers || 0);
+        ch.goal = Number(obj.goal || 1);
+        ch.monthlyReach = Number(obj.monthlyReach || 0);
+        ch.weeklyTarget = obj.weeklyTarget;
+        saveState(); closeModal(); render(); showToast(`${ch.name} metrics updated`);
+      }
+    }
+
+    /* ==================== IMPORT / EXPORT / RESET ==================== */
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rounders-hq-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported Rounders HQ JSON backup');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.episodes) throw new Error('Invalid format');
+          state = parsed;
+          saveState();
+          render();
+          showToast('Imported Rounders HQ data');
+        } catch (err) {
+          alert('Invalid Rounders HQ JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToSeed() {
+      if (!confirm('Reset all local edits back to the original Google Drive seed data?')) return;
+      state = JSON.parse(JSON.stringify(SEED_DATA));
+      saveState();
+      render();
+      showToast('Reset to Google Drive seed data');
+    }
+
+    render();
+  </script>
+</body>
+</html>
